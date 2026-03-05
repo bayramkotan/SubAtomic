@@ -1,0 +1,284 @@
+/* ═══════════════════════════════════════════
+   SubAtomic — components.css
+   Reusable UI components
+═══════════════════════════════════════════ */
+
+/* ── Empty state ─────────────────────────── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  gap: 12px;
+  color: var(--dim);
+  text-align: center;
+  padding: 40px;
+  pointer-events: none;
+}
+.empty-icon { font-size: 48px; opacity: 0.15; }
+.empty-text { font-size: 12px; line-height: 1.7; }
+
+/* ── Filter pills ────────────────────────── */
+.filter-row    { display: flex; flex-wrap: wrap; gap: 5px; }
+.filter-pill {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  font-size: 9px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  font-family: var(--font-display);
+  font-weight: 600;
+  border: 1px solid var(--line2);
+  color: var(--dim);
+  transition: all 0.15s;
+}
+.filter-pill:hover       { border-color: var(--dim); color: var(--white); }
+.filter-pill.fp-all.active    { border-color: var(--accent);   color: var(--accent);   background: color-mix(in srgb, var(--accent)   10%, transparent); }
+.filter-pill.fp-quark.active  { border-color: var(--c-quark);  color: var(--c-quark);  background: color-mix(in srgb, var(--c-quark)  10%, transparent); }
+.filter-pill.fp-lepton.active { border-color: var(--c-lepton); color: var(--c-lepton); background: color-mix(in srgb, var(--c-lepton) 10%, transparent); }
+.filter-pill.fp-gauge.active  { border-color: var(--c-gauge);  color: var(--c-gauge);  background: color-mix(in srgb, var(--c-gauge)  10%, transparent); }
+.filter-pill.fp-scalar.active { border-color: var(--c-scalar); color: var(--c-scalar); background: color-mix(in srgb, var(--c-scalar) 10%, transparent); }
+
+/* ── Search input ────────────────────────── */
+.sm-search {
+  width: 100%;
+  background: var(--bg2);
+  border: 1px solid var(--line2);
+  border-radius: var(--radius-sm);
+  padding: 8px 12px;
+  color: var(--white);
+  font-size: 12px;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.sm-search:focus       { border-color: var(--accent); }
+.sm-search::placeholder { color: var(--dim); }
+
+/* ── Standard Model card ─────────────────── */
+.sm-card {
+  aspect-ratio: 1;
+  border-radius: var(--radius);
+  border: 1px solid var(--line2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+  position: relative;
+  overflow: hidden;
+  padding: 6px;
+  background: var(--bg1);
+}
+.sm-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.15s;
+}
+.sm-card:hover           { transform: scale(1.04); border-color: currentColor; }
+.sm-card:hover::before   { opacity: 1; }
+.sm-card.selected        { border-color: currentColor; box-shadow: 0 0 16px color-mix(in srgb, currentColor 30%, transparent); }
+.sm-card.selected::before { opacity: 1; }
+
+.sm-gen  { position: absolute; top: 4px; left: 5px; font-size: 7px; color: var(--dim); font-family: var(--font-mono); }
+.sm-sym  { font-family: var(--font-display); font-size: 20px; font-weight: 800; line-height: 1; }
+.sm-name { font-size: 7px; color: var(--dim); margin-top: 3px; letter-spacing: 0.5px; text-align: center; }
+.sm-mass { font-size: 7px; margin-top: 1px; opacity: 0.6; font-family: var(--font-mono); }
+
+/* SM table type colors + hover radial */
+.t-quark  { color: var(--c-quark);  } .t-quark::before  { background: radial-gradient(circle, color-mix(in srgb, var(--c-quark)  15%, transparent), transparent); }
+.t-lepton { color: var(--c-lepton); } .t-lepton::before { background: radial-gradient(circle, color-mix(in srgb, var(--c-lepton) 15%, transparent), transparent); }
+.t-gauge  { color: var(--c-gauge);  } .t-gauge::before  { background: radial-gradient(circle, color-mix(in srgb, var(--c-gauge)  15%, transparent), transparent); }
+.t-scalar { color: var(--c-scalar); } .t-scalar::before { background: radial-gradient(circle, color-mix(in srgb, var(--c-scalar) 15%, transparent), transparent); }
+
+/* SM table grid */
+.sm-table { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.sm-group-header {
+  font-family: var(--font-display);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  padding: 6px 0;
+  color: var(--dim);
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--line);
+  margin-top: 4px;
+}
+.sm-group-header:first-child { border-top: none; margin-top: 0; }
+
+/* ── Detail panel ────────────────────────── */
+.detail-name   { font-family: var(--font-display); font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+.detail-class  { font-size: 10px; letter-spacing: 2px; color: var(--dim); text-transform: uppercase; margin-bottom: 16px; }
+.detail-symbol { font-family: var(--font-display); font-size: 64px; font-weight: 800; opacity: 0.12; position: absolute; top: 16px; right: 16px; line-height: 1; pointer-events: none; }
+
+.detail-props  { display: flex; flex-direction: column; gap: 1px; margin-bottom: 16px; }
+.prop-row      { display: flex; justify-content: space-between; padding: 7px 10px; font-size: 11px; border-bottom: 1px solid var(--line); }
+.prop-row:last-child { border: none; }
+.prop-k { color: var(--dim); }
+.prop-v { font-family: var(--font-mono); font-weight: 700; }
+
+.detail-desc { font-size: 12px; line-height: 1.8; color: #8aaccc; margin-bottom: 16px; }
+.detail-fact {
+  background: var(--bg2);
+  border-left: 3px solid var(--accent);
+  padding: 10px 14px;
+  font-size: 11px;
+  line-height: 1.7;
+  color: #7a9fc0;
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  margin-bottom: 12px;
+}
+.detail-fact strong { color: var(--white); font-family: var(--font-display); }
+
+.interaction-tags { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+.interaction-tag {
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line2);
+  font-size: 9px;
+  letter-spacing: 1px;
+  font-family: var(--font-display);
+  font-weight: 700;
+}
+
+/* ── Legend ──────────────────────────────── */
+.sm-legend .legend-text { font-size: 11px; color: var(--dim); line-height: 1.9; }
+.legend-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 4px; vertical-align: middle; }
+.legend-dot.quark  { background: var(--c-quark);  }
+.legend-dot.lepton { background: var(--c-lepton); }
+.legend-dot.gauge  { background: var(--c-gauge);  }
+.legend-dot.scalar { background: var(--c-scalar); }
+
+/* ── Feynman list items ───────────────────── */
+.feyn-item {
+  border: 1px solid var(--line2);
+  border-radius: var(--radius);
+  padding: 11px 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--bg1);
+}
+.feyn-item:hover  { border-color: var(--dim); background: var(--bg2); }
+.feyn-item.active { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+.feyn-item-name { font-family: var(--font-display); font-size: 12px; font-weight: 700; margin-bottom: 4px; }
+.feyn-item-cat  { font-size: 9px; color: var(--dim); letter-spacing: 1.5px; text-transform: uppercase; }
+.feyn-item-eq   { font-family: var(--font-mono); font-size: 10px; color: var(--accent); margin-top: 6px; }
+
+.feyn-intro     { font-size: 11px; color: var(--dim); line-height: 1.8; }
+.feyn-legend    { font-family: var(--font-mono); }
+.feyn-legend.fermion { color: var(--c-lepton); }
+.feyn-legend.boson   { color: var(--c-gauge);  }
+.feyn-legend.scalar  { color: var(--c-scalar); }
+.feyn-legend.vertex  { color: var(--c-scalar); }
+
+/* ── Decay triggers ──────────────────────── */
+.decay-trigger {
+  border: 1px solid var(--line2);
+  border-radius: var(--radius);
+  padding: 10px 13px;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: var(--bg1);
+  margin-bottom: 7px;
+}
+.decay-trigger:hover  { border-color: var(--dim); }
+.decay-trigger.active { border-color: var(--c-anti); background: color-mix(in srgb, var(--c-anti) 8%, transparent); }
+.decay-trigger-name   { font-family: var(--font-display); font-size: 12px; font-weight: 700; }
+.decay-trigger-hl     { font-size: 9px; color: var(--dim); margin-top: 3px; }
+
+.decay-step     { display: flex; align-items: baseline; gap: 8px; padding: 5px 0; border-bottom: 1px solid var(--line); font-size: 11px; }
+.decay-step:last-child { border: none; }
+.ds-n  { color: var(--dim); font-family: var(--font-mono); font-size: 9px; width: 16px; flex-shrink: 0; }
+.ds-type { font-size: 9px; color: var(--dim); letter-spacing: 1px; margin-top: 3px; }
+
+.decay-laws { margin-top: 16px; }
+.law-list { list-style: none; font-size: 11px; color: var(--dim); line-height: 1.9; }
+.law-list li::before { content: '• '; color: var(--white); }
+.law-list li { color: var(--white); }
+
+/* ── LHC components ──────────────────────── */
+.stat-box { background: var(--bg2); border: 1px solid var(--line2); border-radius: var(--radius-sm); padding: 6px 14px; text-align: center; }
+.stat-num { font-family: var(--font-display); font-size: 16px; font-weight: 800; color: var(--accent); line-height: 1; }
+.stat-lbl { font-size: 8px; color: var(--dim); letter-spacing: 1px; margin-top: 2px; text-transform: uppercase; }
+
+.ctrl-group { display: flex; flex-direction: column; gap: 6px; }
+.ctrl-label { font-size: 9px; color: var(--dim); letter-spacing: 2px; text-transform: uppercase; font-family: var(--font-display); font-weight: 600; }
+.ctrl-val   { color: var(--accent); margin-left: 4px; }
+.range-limits { display: flex; justify-content: space-between; font-size: 8px; color: var(--dim); margin-top: 2px; }
+
+.beam-select { display: flex; gap: 5px; flex-wrap: wrap; }
+.beam-btn {
+  flex: 1;
+  min-width: 60px;
+  padding: 7px;
+  text-align: center;
+  border: 1px solid var(--line2);
+  border-radius: var(--radius-sm);
+  font-size: 9px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--dim);
+  transition: all 0.15s;
+}
+.beam-btn:hover  { border-color: var(--dim); color: var(--white); }
+.beam-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(96, 165, 250, 0.08); }
+
+.fire-btn {
+  width: 100%;
+  padding: 13px;
+  background: linear-gradient(135deg, #1e3a5f, #0d2240);
+  border: 1px solid var(--accent);
+  border-radius: var(--radius);
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: all 0.2s;
+}
+.fire-btn:hover  { background: linear-gradient(135deg, #2a4f7f, #1a3560); box-shadow: 0 0 20px rgba(96, 165, 250, 0.25); }
+.fire-btn:active { transform: scale(0.98); }
+
+.stop-btn {
+  width: 100%;
+  padding: 10px;
+  border: 1px solid var(--red);
+  border-radius: var(--radius);
+  color: var(--red);
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: background 0.2s;
+}
+.stop-btn:hover { background: rgba(239, 68, 68, 0.1); }
+
+.expected-list { font-size: 10px; color: var(--dim); line-height: 1.9; }
+
+/* ── Event log ───────────────────────────── */
+.log-wrap { display: flex; flex-direction: column; gap: 3px; }
+.log-line {
+  padding: 5px 8px;
+  border-left: 2px solid var(--line);
+  line-height: 1.5;
+  animation: logIn 0.2s ease;
+  font-family: var(--font-mono);
+  font-size: 10px;
+}
+.log-line.collision { border-color: var(--c-quark);  }
+.log-line.decay     { border-color: var(--c-lepton); }
+.log-line.higgs     { border-color: var(--c-scalar); }
+.log-line.info      { border-color: var(--dim2);     }
+.log-time           { color: var(--dim); margin-right: 6px; }
+.log-msg.collision  { color: var(--c-quark);  }
+.log-msg.decay      { color: var(--c-lepton); }
+.log-msg.higgs      { color: var(--c-scalar); }
+.log-msg.info       { color: var(--dim);      }

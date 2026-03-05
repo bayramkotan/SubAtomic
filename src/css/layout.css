@@ -1,0 +1,259 @@
+/* ═══════════════════════════════════════════
+   SubAtomic — layout.css
+   Header, main app shell, page grid
+═══════════════════════════════════════════ */
+
+/* ── Header ──────────────────────────────── */
+#header {
+  display: flex;
+  align-items: center;
+  height: 52px;
+  flex-shrink: 0;
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, #0d1320 0%, transparent 100%);
+  position: relative;
+}
+
+.hlogo {
+  padding: 0 24px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--line);
+}
+
+.hlogo-mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: conic-gradient(
+    var(--c-quark)  0deg 120deg,
+    var(--c-lepton) 120deg 240deg,
+    var(--c-gauge)  240deg 360deg
+  );
+  animation: spin 12s linear infinite;
+  flex-shrink: 0;
+}
+
+.hlogo-text {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 18px;
+  letter-spacing: 1px;
+  color: var(--white);
+}
+.hlogo-text span { color: var(--accent); }
+
+/* ── Navigation tabs ─────────────────────── */
+.nav-tabs {
+  display: flex;
+  height: 100%;
+  align-items: flex-end;
+  flex: 1;
+}
+
+.nav-tab {
+  padding: 0 22px;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--font-display);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--dim);
+  border-bottom: 2px solid transparent;
+  border-right: 1px solid var(--line);
+  transition: color 0.18s, background 0.18s;
+}
+.nav-tab:hover   { color: var(--white); background: rgba(255, 255, 255, 0.02); }
+.nav-tab.active  { color: var(--accent); border-bottom-color: var(--accent); background: rgba(96, 165, 250, 0.04); }
+
+.tab-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+/* ── Status indicator ────────────────────── */
+.hstatus {
+  margin-left: auto;
+  padding: 0 20px;
+  font-size: 10px;
+  color: var(--dim);
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+.status-dot {
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: pulse2 2s infinite;
+}
+
+/* ── App shell ───────────────────────────── */
+#app {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ── Pages ───────────────────────────────── */
+.page {
+  position: absolute;
+  inset: 0;
+  display: none;
+  overflow: hidden;
+}
+.page.active { display: flex; }
+
+/* ── Standard Model page ─────────────────── */
+#page-sm { flex-direction: row; }
+
+#sm-left {
+  width: 300px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+#sm-main {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+}
+
+#sm-detail {
+  width: 300px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--line);
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* ── Feynman page ────────────────────────── */
+#page-feynman { flex-direction: row; }
+
+#feyn-list {
+  width: 250px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--line);
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+#feyn-canvas-wrap {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg0);
+}
+
+#feyn-info {
+  width: 280px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--line);
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* ── Decay page ──────────────────────────── */
+#page-decay { flex-direction: row; }
+
+#decay-left {
+  width: 230px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--line);
+  padding: 16px;
+  overflow-y: auto;
+}
+
+#decay-canvas-wrap {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+  background: var(--bg0);
+}
+
+#decay-right {
+  width: 250px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--line);
+  padding: 16px;
+  overflow-y: auto;
+}
+
+/* ── LHC page ────────────────────────────── */
+#page-lhc {
+  flex-direction: column;
+}
+
+#lhc-header {
+  padding: 12px 24px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-shrink: 0;
+}
+
+.lhc-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
+
+#lhcStats {
+  display: flex;
+  gap: 12px;
+  margin-left: auto;
+}
+
+#lhc-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+#lhc-controls {
+  width: 250px;
+  flex-shrink: 0;
+  border-right: 1px solid var(--line);
+  padding: 16px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#lhc-canvas-wrap {
+  flex: 1;
+  position: relative;
+  overflow: hidden;
+}
+
+#lhc-log {
+  width: 240px;
+  flex-shrink: 0;
+  border-left: 1px solid var(--line);
+  padding: 16px;
+  overflow-y: auto;
+}

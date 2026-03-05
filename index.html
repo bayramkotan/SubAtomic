@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SubAtomic — İnteraktif parçacık fiziği eğitim platformu. Standart Model, Feynman diyagramları, bozunma zincirleri ve LHC simülatörü." />
+  <meta name="keywords" content="parçacık fiziği, standart model, feynman diyagramı, LHC, kuark, lepton, bozon, higgs" />
+  <meta name="author" content="SubAtomic" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="SubAtomic — Parçacık Fiziği Simülatörü" />
+  <meta property="og:description" content="İnteraktif parçacık fiziği eğitim platformu." />
+  <meta property="og:type" content="website" />
+
+  <title>SubAtomic — Parçacık Fiziği Simülatörü</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Syne:wght@400;600;700;800&family=Inconsolata:wght@300;400;600&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="src/css/base.css" />
+  <link rel="stylesheet" href="src/css/layout.css" />
+  <link rel="stylesheet" href="src/css/components.css" />
+  <link rel="stylesheet" href="src/css/pages.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ─────────────────────────────── -->
+  <header id="header">
+    <div class="hlogo">
+      <div class="hlogo-mark" aria-hidden="true"></div>
+      <div class="hlogo-text">Sub<span>Atomic</span></div>
+    </div>
+    <nav class="nav-tabs" role="tablist" aria-label="Ana modüller">
+      <button class="nav-tab active" role="tab" aria-selected="true"  onclick="showPage('sm')"      ><span class="tab-dot"></span>Standart Model</button>
+      <button class="nav-tab"        role="tab" aria-selected="false" onclick="showPage('feynman')" ><span class="tab-dot"></span>Feynman Diyagramları</button>
+      <button class="nav-tab"        role="tab" aria-selected="false" onclick="showPage('decay')"   ><span class="tab-dot"></span>Bozunma Zincirleri</button>
+      <button class="nav-tab"        role="tab" aria-selected="false" onclick="showPage('lhc')"     ><span class="tab-dot"></span>LHC Simülatörü</button>
+    </nav>
+    <div class="hstatus" aria-live="polite">
+      <span class="status-dot" aria-hidden="true"></span>
+      SİSTEM AKTİF
+    </div>
+  </header>
+
+  <!-- ── APP ────────────────────────────────── -->
+  <main id="app">
+
+    <!-- PAGE 1: STANDARD MODEL -->
+    <section id="page-sm" class="page active" role="tabpanel">
+      <aside id="sm-left">
+        <div>
+          <div class="section-label">Ara</div>
+          <input
+            class="sm-search"
+            id="smSearch"
+            type="search"
+            placeholder="parçacık adı veya sembol..."
+            aria-label="Parçacık ara"
+            oninput="filterSM()"
+          />
+        </div>
+        <div>
+          <div class="section-label">Filtrele</div>
+          <div class="filter-row" role="group" aria-label="Parçacık tipi filtresi">
+            <button class="filter-pill fp-all active"    onclick="setSMFilter('all',this)"   >Tümü</button>
+            <button class="filter-pill fp-quark"         onclick="setSMFilter('quark',this)" >Kuarklar</button>
+            <button class="filter-pill fp-lepton"        onclick="setSMFilter('lepton',this)">Leptonlar</button>
+            <button class="filter-pill fp-gauge"         onclick="setSMFilter('gauge',this)" >Gauge</button>
+            <button class="filter-pill fp-scalar"        onclick="setSMFilter('scalar',this)">Skaler</button>
+          </div>
+        </div>
+        <div class="sm-legend">
+          <div class="section-label">Açıklama</div>
+          <div class="legend-text">
+            Standart Model, maddenin temel yapı taşlarını ve aralarındaki kuvvetleri tanımlayan fizik teorisidir. 17 temel parçacığı kapsar.<br><br>
+            <span class="legend-dot quark"></span> Kuarklar — Hadronların yapı taşları<br>
+            <span class="legend-dot lepton"></span> Leptonlar — Bağımsız hareket eder<br>
+            <span class="legend-dot gauge"></span> Gauge Bozonlar — Kuvvet taşıyıcıları<br>
+            <span class="legend-dot scalar"></span> Skeler Bozon — Higgs alanı
+          </div>
+        </div>
+      </aside>
+
+      <div id="sm-main">
+        <div class="section-label" style="margin-bottom:16px">Standart Model Tablosu — 17 Temel Parçacık</div>
+        <div class="sm-table" id="smTable" role="grid" aria-label="Standart Model parçacık tablosu"></div>
+      </div>
+
+      <aside id="sm-detail">
+        <div class="empty-state" id="smEmpty">
+          <div class="empty-icon" aria-hidden="true">⚛</div>
+          <div class="empty-text">Bir parçacığa tıklayın<br>detaylı bilgi görmek için</div>
+        </div>
+        <div id="smDetailContent" style="display:none;position:relative;"></div>
+      </aside>
+    </section>
+
+    <!-- PAGE 2: FEYNMAN -->
+    <section id="page-feynman" class="page" role="tabpanel">
+      <aside id="feyn-list">
+        <div class="section-label">Etkileşimler</div>
+        <div id="feynList"></div>
+      </aside>
+      <div id="feyn-canvas-wrap">
+        <canvas id="feynCanvas" aria-label="Feynman diyagramı"></canvas>
+        <div class="empty-state" id="feynEmpty">
+          <div class="empty-icon" aria-hidden="true">〜</div>
+          <div class="empty-text">Sol listeden bir etkileşim seçin<br>Feynman diyagramını görselleştirmek için</div>
+        </div>
+      </div>
+      <aside id="feyn-info">
+        <div class="section-label">Etkileşim Detayları</div>
+        <div id="feynDetail">
+          <div class="feyn-intro">
+            Feynman diyagramları, parçacık etkileşimlerini matematiksel olarak temsil eden görsel araçlardır. Richard Feynman tarafından 1940'larda geliştirilmiştir.<br><br>
+            <strong>Semboller:</strong><br>
+            <span class="feyn-legend fermion">━━━</span> Düz çizgi: Fermion<br>
+            <span class="feyn-legend boson">〜〜〜</span> Dalgalı: Gauge bozon<br>
+            <span class="feyn-legend scalar">- - -</span> Kesikli: Skaler<br>
+            <span class="feyn-legend vertex">●</span> Vertex: Etkileşim noktası
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PAGE 3: DECAY CHAINS -->
+    <section id="page-decay" class="page" role="tabpanel">
+      <aside id="decay-left">
+        <div class="section-label">Bozunan Parçacık</div>
+        <div id="decayList"></div>
+      </aside>
+      <div id="decay-canvas-wrap">
+        <canvas id="decayCanvas" aria-label="Bozunma zinciri ağacı"></canvas>
+        <div class="empty-state" id="decayEmpty">
+          <div class="empty-icon" aria-hidden="true">☢</div>
+          <div class="empty-text">Bir parçacık seçin<br>bozunma zincirini izleyin</div>
+        </div>
+      </div>
+      <aside id="decay-right">
+        <div class="section-label">Bozunma Adımları</div>
+        <div id="decaySteps"></div>
+        <div class="decay-laws">
+          <div class="section-label">Koruma Yasaları</div>
+          <ul class="law-list">
+            <li>Enerji-Momentum</li>
+            <li>Elektrik yükü</li>
+            <li>Baryon sayısı</li>
+            <li>Lepton sayısı</li>
+            <li>Renk yükü</li>
+          </ul>
+        </div>
+      </aside>
+    </section>
+
+    <!-- PAGE 4: LHC -->
+    <section id="page-lhc" class="page" role="tabpanel">
+      <div id="lhc-header">
+        <div class="lhc-title">BÜYÜK HADRON ÇARPIŞTIRICISI — Simülatör</div>
+        <div id="lhcStats">
+          <div class="stat-box"><div class="stat-num" id="lhcEnergy">0</div><div class="stat-lbl">TeV Enerji</div></div>
+          <div class="stat-box"><div class="stat-num" id="lhcCollisions">0</div><div class="stat-lbl">Çarpışma</div></div>
+          <div class="stat-box"><div class="stat-num" id="lhcParticles">0</div><div class="stat-lbl">Parçacık</div></div>
+        </div>
+      </div>
+      <div id="lhc-body">
+        <aside id="lhc-controls">
+          <div class="ctrl-group">
+            <div class="ctrl-label">Demet 1</div>
+            <div class="beam-select" id="beam1select">
+              <button class="beam-btn active" onclick="setBeam(1,'proton',this)">Proton</button>
+              <button class="beam-btn"        onclick="setBeam(1,'lead',this)">Pb Nükleus</button>
+              <button class="beam-btn"        onclick="setBeam(1,'electron',this)">Elektron</button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">Demet 2</div>
+            <div class="beam-select" id="beam2select">
+              <button class="beam-btn active" onclick="setBeam(2,'proton',this)">Proton</button>
+              <button class="beam-btn"        onclick="setBeam(2,'lead',this)">Pb Nükleus</button>
+              <button class="beam-btn"        onclick="setBeam(2,'antiproton',this)">Antiproton</button>
+            </div>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">Demet Enerjisi <span class="ctrl-val" id="energyLabel">6.5 TeV</span></div>
+            <input type="range" id="energySlider" min="1" max="14" value="6.5" step="0.5"
+                   aria-label="Demet enerjisi" oninput="updateEnergy()" />
+            <div class="range-limits"><span>1 TeV</span><span>14 TeV (max)</span></div>
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">Odaklama <span class="ctrl-val" id="focusLabel">Normal</span></div>
+            <input type="range" id="focusSlider" min="1" max="5" value="3"
+                   aria-label="Demet odaklama" oninput="updateFocus()" />
+          </div>
+          <div class="ctrl-group">
+            <div class="ctrl-label">Parçacık / Demet <span class="ctrl-val" id="countLabel">60M</span></div>
+            <input type="range" id="countSlider" min="3" max="12" value="6"
+                   aria-label="Parçacık sayısı" oninput="document.getElementById('countLabel').textContent=this.value*10+'M'" />
+          </div>
+          <button class="fire-btn" id="fireBtn" onclick="fireLHC()">⚡ ÇARPIŞMAYI BAŞLAT</button>
+          <button class="stop-btn" id="stopBtn" onclick="stopLHC()" style="display:none">■ DURDUR</button>
+          <div class="ctrl-group" style="margin-top:8px">
+            <div class="section-label">Beklenen Süreçler</div>
+            <div id="expectedProcesses" class="expected-list"></div>
+          </div>
+        </aside>
+        <div id="lhc-canvas-wrap">
+          <canvas id="lhcCanvas" aria-label="LHC halka simülatörü"></canvas>
+        </div>
+        <aside id="lhc-log">
+          <div class="section-label" style="margin-bottom:10px">Dedektör Günlüğü</div>
+          <div class="log-wrap" id="logWrap" aria-live="polite" aria-label="Dedektör olayları"></div>
+        </aside>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scripts -->
+  <script src="src/data/particles.js"></script>
+  <script src="src/data/feynman.js"></script>
+  <script src="src/data/decays.js"></script>
+  <script src="src/js/nav.js"></script>
+  <script src="src/js/standardmodel.js"></script>
+  <script src="src/js/feynman.js"></script>
+  <script src="src/js/decay.js"></script>
+  <script src="src/js/lhc.js"></script>
+  <script src="src/js/main.js"></script>
+</body>
+</html>
