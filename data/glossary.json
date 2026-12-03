@@ -1,0 +1,576 @@
+{
+ "quark": {
+  "title": {
+   "tr": "Kuark",
+   "en": "Quark"
+  },
+  "text": {
+   "tr": "Proton ve nötronları oluşturan temel parçacık. Altı çeşidi ('lezzet') vardır: u, d, s, c, b, t. Elektrik yükleri e/3'ün katlarıdır ve tek başına gözlenmezler.",
+   "en": "The elementary particle that makes up protons and neutrons. There are six kinds ('flavours'): u, d, s, c, b, t. Their charges are multiples of e/3 and they are never seen alone."
+  },
+  "simple": {
+   "tr": "Proton ve nötronun içindeki küçücük legolar. Hiçbirini tek başına bulamazsınız; hep gruplar halinde dolaşırlar.",
+   "en": "Tiny Lego bricks inside protons and neutrons. You never find one on its own; they always travel in groups."
+  }
+ },
+ "lepton": {
+  "title": {
+   "tr": "Lepton",
+   "en": "Lepton"
+  },
+  "text": {
+   "tr": "Güçlü kuvveti hissetmeyen temel fermiyon: elektron, müon, tau ve bunların nötrinoları. Tek başlarına gözlenebilirler.",
+   "en": "An elementary fermion that does not feel the strong force: the electron, muon, tau and their neutrinos. They can be seen on their own."
+  },
+  "simple": {
+   "tr": "Kuarkların aksine yalnız dolaşabilen hafif parçacıklar. Elektron en tanıdık olanı.",
+   "en": "Light particles that, unlike quarks, can travel alone. The electron is the most familiar."
+  }
+ },
+ "fermion": {
+  "title": {
+   "tr": "Fermiyon",
+   "en": "Fermion"
+  },
+  "text": {
+   "tr": "Spini yarım tamsayı (1/2, 3/2…) olan parçacık. Madde fermiyonlardan oluşur; Pauli dışlama ilkesi gereği iki özdeş fermiyon aynı kuantum durumunda bulunamaz.",
+   "en": "A particle with half-integer spin (1/2, 3/2…). Matter is made of fermions; by the Pauli exclusion principle two identical fermions cannot share a quantum state."
+  },
+  "simple": {
+   "tr": "'Madde' parçacıkları. İkisi tam aynı durumda yan yana duramaz; atomlar bu yüzden çökmez.",
+   "en": "The 'matter' particles. No two can sit in exactly the same state, which is why atoms don't collapse."
+  }
+ },
+ "boson": {
+  "title": {
+   "tr": "Bozon",
+   "en": "Boson"
+  },
+  "text": {
+   "tr": "Spini tamsayı olan parçacık. Kuvvet taşıyıcıları (foton, gluon, W, Z) ve Higgs bozonu bozondur.",
+   "en": "A particle with integer spin. The force carriers (photon, gluon, W, Z) and the Higgs boson are bosons."
+  },
+  "simple": {
+   "tr": "'Haberci' parçacıklar: kuvvetleri taşırlar.",
+   "en": "The 'messenger' particles: they carry forces."
+  }
+ },
+ "spin": {
+  "title": {
+   "tr": "Spin",
+   "en": "Spin"
+  },
+  "text": {
+   "tr": "Parçacığın içsel açısal momentumu; ℏ biriminde ölçülür. Klasik bir dönüşe benzemez, kuantum mekaniksel bir özelliktir.",
+   "en": "A particle's intrinsic angular momentum, measured in units of ℏ. It is not a classical rotation but a quantum property."
+  },
+  "simple": {
+   "tr": "Parçacığın kendi etrafında dönüyormuş gibi davranan içsel bir özelliği. Gerçekten dönen bir top değildir.",
+   "en": "An inner property that makes a particle behave as if it spins. It isn't really a spinning ball."
+  }
+ },
+ "generation": {
+  "title": {
+   "tr": "Nesil",
+   "en": "Generation"
+  },
+  "text": {
+   "tr": "Fermiyonlar üç benzer ailede gelir; yalnızca kütleleri farklıdır. Günlük madde sadece 1. nesildendir (u, d, e, νₑ).",
+   "en": "Fermions come in three similar families that differ only in mass. Everyday matter is made only of the first (u, d, e, νₑ)."
+  },
+  "simple": {
+   "tr": "Aynı ailenin üç boyu: küçük, orta, büyük. Günlük hayat yalnızca küçüğüyle yapılmış.",
+   "en": "Three sizes of the same family: small, medium, large. Everyday life uses only the small one."
+  }
+ },
+ "antimatter": {
+  "title": {
+   "tr": "Karşıt madde",
+   "en": "Antimatter"
+  },
+  "text": {
+   "tr": "Her parçacığın aynı kütleli, zıt yüklü bir karşıt parçacığı vardır. Birleştiklerinde enerjiye dönüşürler.",
+   "en": "Every particle has an antiparticle with the same mass and opposite charges. When they meet, they turn into energy."
+  },
+  "simple": {
+   "tr": "Aynı kütle, ters yük: aynadaki ikiz. Karşılaşınca ikisi de ışığa dönüşür.",
+   "en": "Same mass, opposite charge: a twin in the mirror. When they meet both turn into light."
+  }
+ },
+ "charge": {
+  "title": {
+   "tr": "Elektrik yükü",
+   "en": "Electric charge"
+  },
+  "text": {
+   "tr": "Korunan bir nicelik: tepkimeden önceki toplam yük, sonrakine eşittir. Birimi elektronun yüküdür (e); kuark yükleri +2/3 ve −1/3'tür.",
+   "en": "A conserved quantity: total charge before a reaction equals total charge after. The unit is the electron charge (e); quark charges are +2/3 and −1/3."
+  },
+  "simple": {
+   "tr": "Parçacığın 'elektrik hesabı'. Bir tepkimede kimse yoktan yük yaratamaz ya da yok edemez.",
+   "en": "The particle's 'electric bank account'. No reaction can create or destroy charge from nothing."
+  }
+ },
+ "colour": {
+  "title": {
+   "tr": "Renk yükü",
+   "en": "Colour charge"
+  },
+  "text": {
+   "tr": "Kuarkların ve gluonların taşıdığı güçlü kuvvet yükü (kırmızı, yeşil, mavi). Gerçek renklerle ilgisi yoktur. Gözlenen parçacıklar renk bakımından nötrdür ('beyaz').",
+   "en": "The charge of the strong force carried by quarks and gluons (red, green, blue). It has nothing to do with real colour. Observed particles are colour-neutral ('white')."
+  },
+  "simple": {
+   "tr": "Güçlü kuvvetin 'yük' etiketi. Üç farklı renk bir araya gelince beyaz, yani nötr olur; tıpkı üç ışık renginin beyaz vermesi gibi.",
+   "en": "The strong force's 'charge' label. Three different colours together make white, i.e. neutral, just like three colours of light make white."
+  }
+ },
+ "confinement": {
+  "title": {
+   "tr": "Renk hapsi",
+   "en": "Confinement"
+  },
+  "text": {
+   "tr": "Kuarklar tek başına gözlenemez: ayırmaya çalışmak yeni bir kuark-karşıt kuark çifti üretir. Bu yüzden yalnızca hadronlar görülür.",
+   "en": "Quarks are never seen alone: trying to pull them apart makes a new quark–antiquark pair. So only hadrons are observed."
+  },
+  "simple": {
+   "tr": "Bir mıknatısı ikiye böldüğünüzde yeni kutup çıkması gibi: kuarkı çekip çıkarmaya çalışınca yerine yenisi doğar.",
+   "en": "Like cutting a magnet in two and getting new poles: pull a quark out and a new one is born in its place."
+  }
+ },
+ "hadron": {
+  "title": {
+   "tr": "Hadron",
+   "en": "Hadron"
+  },
+  "text": {
+   "tr": "Kuarklardan oluşan, renk bakımından nötr parçacık: baryonlar (3 kuark) ve mezonlar (kuark + karşıt kuark).",
+   "en": "A colour-neutral particle made of quarks: baryons (3 quarks) and mesons (quark + antiquark)."
+  },
+  "simple": {
+   "tr": "Kuark topluluklarının genel adı.",
+   "en": "The general name for groups of quarks."
+  }
+ },
+ "baryon": {
+  "title": {
+   "tr": "Baryon",
+   "en": "Baryon"
+  },
+  "text": {
+   "tr": "Üç kuarktan oluşan hadron (proton, nötron, Λ…). Baryon sayısı +1'dir.",
+   "en": "A hadron made of three quarks (proton, neutron, Λ…). Its baryon number is +1."
+  },
+  "simple": {
+   "tr": "Üçlü kuark kümesi. Proton ve nötron en bilinenleridir.",
+   "en": "A trio of quarks. Proton and neutron are the best known."
+  }
+ },
+ "meson": {
+  "title": {
+   "tr": "Mezon",
+   "en": "Meson"
+  },
+  "text": {
+   "tr": "Bir kuark ve bir karşıt kuarktan oluşan hadron (π, K, J/ψ…). Baryon sayısı 0'dır ve hepsi kararsızdır.",
+   "en": "A hadron made of a quark and an antiquark (π, K, J/ψ…). Its baryon number is 0 and all are unstable."
+  },
+  "simple": {
+   "tr": "Kuark ve karşıt kuark çifti. Kısa ömürlüdür.",
+   "en": "A quark with an antiquark. Short-lived."
+  }
+ },
+ "conservation": {
+  "title": {
+   "tr": "Korunum yasaları",
+   "en": "Conservation laws"
+  },
+  "text": {
+   "tr": "Her tepkimede toplam elektrik yükü, baryon sayısı, her lepton ailesinin sayısı ve enerji-momentum aynı kalır. Bunlardan biri bozuluyorsa tepkime olmaz.",
+   "en": "In every reaction total electric charge, baryon number, each lepton family number and energy-momentum stay the same. If any fails, the reaction does not happen."
+  },
+  "simple": {
+   "tr": "Doğanın muhasebesi: giren ne varsa çıkan da o kadar olmalı.",
+   "en": "Nature's bookkeeping: whatever goes in must come out."
+  }
+ },
+ "baryon_number": {
+  "title": {
+   "tr": "Baryon sayısı",
+   "en": "Baryon number"
+  },
+  "text": {
+   "tr": "Kuarklar +1/3, karşıt kuarklar −1/3. Proton +1. Hiçbir deneyde bu sayının bozulduğu görülmedi.",
+   "en": "Quarks count +1/3, antiquarks −1/3. A proton is +1. No experiment has ever seen it violated."
+  },
+  "simple": {
+   "tr": "Proton ve nötron 'sayılır', karşıtları eksi sayılır. Bu toplam hiç değişmez.",
+   "en": "Protons and neutrons 'count' as +1, their antiparticles as −1. The total never changes."
+  }
+ },
+ "lepton_number": {
+  "title": {
+   "tr": "Lepton sayısı",
+   "en": "Lepton number"
+  },
+  "text": {
+   "tr": "Her aile (e, μ, τ) için ayrı korunur. Leptonlar +1, karşıt leptonlar −1 sayılır. Nötrino salınımları dışında hiç bozulmamıştır.",
+   "en": "Conserved separately for each family (e, μ, τ). Leptons count +1, antileptons −1. Apart from neutrino oscillations it has never been seen to fail."
+  },
+  "simple": {
+   "tr": "Elektron, müon ve tau aileleri için ayrı ayrı tutulan üç defter.",
+   "en": "Three separate ledgers, one each for the electron, muon and tau families."
+  }
+ },
+ "strangeness": {
+  "title": {
+   "tr": "Gariplik",
+   "en": "Strangeness"
+  },
+  "text": {
+   "tr": "s kuark −1 taşır. Güçlü ve elektromanyetik etkileşimlerde korunur; zayıf etkileşimde değişebilir. Bu yüzden garip parçacıklar uzun yaşar.",
+   "en": "The s quark carries −1. Conserved in strong and electromagnetic interactions; the weak force can change it. That is why strange particles live long."
+  },
+  "simple": {
+   "tr": "Garip kuark sayısı. Yalnızca zayıf kuvvet bu kuralı çiğneyebilir ve zayıf kuvvet yavaştır.",
+   "en": "A count of strange quarks. Only the weak force can break this rule, and the weak force is slow."
+  }
+ },
+ "virtual": {
+  "title": {
+   "tr": "Sanal parçacık",
+   "en": "Virtual particle"
+  },
+  "text": {
+   "tr": "Yalnızca etkileşim sırasında var olan, normal enerji-momentum bağıntısını sağlamayan ara durum. Doğrudan gözlenmez.",
+   "en": "An intermediate state that exists only during an interaction and does not obey the usual energy–momentum relation. It is never observed directly."
+  },
+  "simple": {
+   "tr": "Hesaplarda araya giren 'geçici haberci'; onu doğrudan göremezsiniz.",
+   "en": "A 'temporary messenger' in the calculation; you can't see it directly."
+  }
+ },
+ "feynman": {
+  "title": {
+   "tr": "Feynman diyagramı",
+   "en": "Feynman diagram"
+  },
+  "text": {
+   "tr": "Bir parçacık etkileşiminin matematiksel terimlerini gösteren çizim. Burada zaman soldan sağa akar; düz çizgiler fermiyon, dalgalı çizgiler bozondur.",
+   "en": "A drawing that stands for the mathematical terms of a particle interaction. Here time flows left to right; straight lines are fermions, wavy lines are bosons."
+  },
+  "simple": {
+   "tr": "Parçacıkların hikâyesini anlatan tek karelik bir çizgi film.",
+   "en": "A one-frame cartoon of the particles' story."
+  }
+ },
+ "vertex": {
+  "title": {
+   "tr": "Köşe (vertex)",
+   "en": "Vertex"
+  },
+  "text": {
+   "tr": "Çizgilerin birleştiği, bir etkileşimin gerçekleştiği nokta. Her köşenin bir bağlaşım sabiti vardır; köşe sayısı arttıkça olasılık düşer.",
+   "en": "The point where lines meet and an interaction happens. Each vertex has a coupling constant; more vertices make the process less likely."
+  },
+  "simple": {
+   "tr": "Parçacıkların elden ele geçtiği, bir şeyin gerçekten olduğu nokta.",
+   "en": "The spot where particles hand off to each other, where something actually happens."
+  }
+ },
+ "coupling": {
+  "title": {
+   "tr": "Bağlaşım sabiti",
+   "en": "Coupling constant"
+  },
+  "text": {
+   "tr": "Bir köşenin gücü. Elektromanyetizma için α ≈ 1/137; güçlü kuvvet için α_s ≈ 0,12 (enerjiyle değişir).",
+   "en": "The strength of a vertex. For electromagnetism α ≈ 1/137; for the strong force α_s ≈ 0.12 (it changes with energy)."
+  },
+  "simple": {
+   "tr": "Etkileşimin 'ses düğmesi'. Küçük sayı, nadir olay demektir.",
+   "en": "The interaction's 'volume knob'. A small number means a rare event."
+  }
+ },
+ "branching": {
+  "title": {
+   "tr": "Dallanma oranı",
+   "en": "Branching ratio"
+  },
+  "text": {
+   "tr": "Bir parçacığın belirli bir şekilde bozunma olasılığı (%).",
+   "en": "The probability (%) that a particle decays in a given way."
+  },
+  "simple": {
+   "tr": "Bir parçacık bozunurken hangi yolu seçtiğini gösteren yüzdeler; bir zar atmak gibi.",
+   "en": "Percentages that show which path a particle takes when it decays; like rolling a die."
+  }
+ },
+ "lifetime": {
+  "title": {
+   "tr": "Ortalama ömür",
+   "en": "Mean lifetime"
+  },
+  "text": {
+   "tr": "Bir parçacığın bozunana kadar geçen ortalama süresi. Yarı ömür = ömür × ln 2 ≈ 0,69 × ömür.",
+   "en": "The average time before a particle decays. Half-life = lifetime × ln 2 ≈ 0.69 × lifetime."
+  },
+  "simple": {
+   "tr": "Parçacığın ortalama ne kadar yaşadığı. Her biri kendi zarını attığı için bu bir ortalamadır.",
+   "en": "How long a particle lives on average. Each rolls its own die, so it is only an average."
+  }
+ },
+ "invariant_mass": {
+  "title": {
+   "tr": "Değişmez kütle",
+   "en": "Invariant mass"
+  },
+  "text": {
+   "tr": "Bozunma ürünlerinin enerji ve momentumlarından hesaplanan m² = E² − p². Aynı parçacıktan geliyorlarsa hep ana parçacığın kütlesi çıkar.",
+   "en": "Computed from the decay products' energies and momenta: m² = E² − p². If they come from the same particle you always get the parent's mass."
+  },
+  "simple": {
+   "tr": "Bozunmadan çıkan parçaları 'tartıp' ana parçacığı bulma yöntemi. Higgs böyle bulundu.",
+   "en": "A way of 'weighing' the pieces of a decay to find the parent. This is how the Higgs was found."
+  }
+ },
+ "pt": {
+  "title": {
+   "tr": "Enine momentum (pT)",
+   "en": "Transverse momentum (pT)"
+  },
+  "text": {
+   "tr": "Demet eksenine dik doğrultudaki momentum. Çarpışmada ağır bir şey doğduysa ürünler yüksek pT ile fırlar.",
+   "en": "Momentum perpendicular to the beam axis. If something heavy was born in the collision, its products fly out with high pT."
+  },
+  "simple": {
+   "tr": "Parçacığın demetin kenarlarına doğru ne kadar sert fırladığı.",
+   "en": "How hard a particle shoots out sideways from the beam."
+  }
+ },
+ "met": {
+  "title": {
+   "tr": "Kayıp enine enerji",
+   "en": "Missing transverse energy"
+  },
+  "text": {
+   "tr": "Görünmeyen parçacıkların (nötrinolar) enine momentum dengesini bozması. Toplam enine momentum sıfır olmalıdır; eksik kalan, kaçan şeydir.",
+   "en": "Invisible particles (neutrinos) unbalance the transverse momentum. The total should be zero; what is missing is what escaped."
+  },
+  "simple": {
+   "tr": "Dedektörde toplam 'itme' sıfır olmalı. Eksik kalıyorsa görünmez biri kaçmıştır.",
+   "en": "The total 'push' in the detector should be zero. If something is missing, an invisible particle slipped away."
+  }
+ },
+ "tracker": {
+  "title": {
+   "tr": "İz dedektörü",
+   "en": "Tracker"
+  },
+  "text": {
+   "tr": "Yüklü parçacıkların yolunu manyetik alanda ölçer. Eğrilikten momentum bulunur: p[GeV] ≈ 0,3 · B[T] · R[m].",
+   "en": "Measures the path of charged particles in a magnetic field. Momentum follows from the curvature: p[GeV] ≈ 0.3 · B[T] · R[m]."
+  },
+  "simple": {
+   "tr": "Parçacıkların bıraktığı iz. Ne kadar çok bükülüyorsa o kadar yavaş (düşük momentumlu).",
+   "en": "The trail particles leave behind. The more it bends, the slower the particle."
+  }
+ },
+ "calorimeter": {
+  "title": {
+   "tr": "Kalorimetre",
+   "en": "Calorimeter"
+  },
+  "text": {
+   "tr": "Parçacıkları durdurup enerjilerini ölçer. Elektromanyetik kalorimetre elektron ve fotonları, hadronik kalorimetre hadronları durdurur.",
+   "en": "Stops particles and measures their energy. The electromagnetic one stops electrons and photons, the hadronic one stops hadrons."
+  },
+  "simple": {
+   "tr": "Parçacığın enerjisini 'tartan' yoğun katmanlar.",
+   "en": "Dense layers that 'weigh' a particle's energy."
+  }
+ },
+ "muon_chamber": {
+  "title": {
+   "tr": "Müon odaları",
+   "en": "Muon chambers"
+  },
+  "text": {
+   "tr": "En dış katman. Müonlar neredeyse her şeyi geçtiği için buraya ulaşan tek yüklü parçacıklardır.",
+   "en": "The outermost layer. Muons pass through almost everything, so they are the only charged particles to reach it."
+  },
+  "simple": {
+   "tr": "Müonlar hemen her şeyin içinden geçer; bu yüzden en dıştaki katmanı onlar yakalar.",
+   "en": "Muons slip through almost everything, so the outermost layer is where they get caught."
+  }
+ },
+ "threshold": {
+  "title": {
+   "tr": "Eşik enerjisi",
+   "en": "Threshold energy"
+  },
+  "text": {
+   "tr": "Ürünlerin kütle toplamını yaratmaya yetecek en düşük kütle merkezi enerjisi (√s). E = mc² uyarınca kütle enerjiden doğar.",
+   "en": "The lowest centre-of-mass energy (√s) that can create the products' total mass. By E = mc², mass can be bought with energy."
+  },
+  "simple": {
+   "tr": "Bir şey üretmek için gereken en az bütçe: kütle de enerjiyle satın alınır.",
+   "en": "The minimum budget needed to make something: mass too is bought with energy."
+  }
+ },
+ "gev": {
+  "title": {
+   "tr": "GeV",
+   "en": "GeV"
+  },
+  "text": {
+   "tr": "10⁹ elektronvolt. Parçacık kütleleri GeV/c² cinsinden verilir: proton ≈ 0,938 GeV, 1 TeV = 1000 GeV.",
+   "en": "10⁹ electronvolts. Particle masses are given in GeV/c²: proton ≈ 0.938 GeV, 1 TeV = 1000 GeV."
+  },
+  "simple": {
+   "tr": "Parçacık fiziğinin 'metresi': proton yaklaşık 1 GeV'dir.",
+   "en": "Particle physics' 'metre': a proton is about 1 GeV."
+  }
+ },
+ "lhc": {
+  "title": {
+   "tr": "LHC",
+   "en": "LHC"
+  },
+  "text": {
+   "tr": "CERN'deki 27 km çevreli halka: protonları 6,8 TeV'e kadar hızlandırıp çarpıştırır. ATLAS, CMS, ALICE ve LHCb dedektörleri halkaya yerleşiktir.",
+   "en": "The 27 km ring at CERN: it accelerates protons up to 6.8 TeV each and collides them. The ATLAS, CMS, ALICE and LHCb detectors sit on the ring."
+  },
+  "simple": {
+   "tr": "Dünyanın en büyük makinesi: protonları ışık hızına çok yakın çarpıştıran yer altı halkası.",
+   "en": "The world's biggest machine: an underground ring that smashes protons together at almost the speed of light."
+  }
+ },
+ "force_em": {
+  "title": {
+   "tr": "Elektromanyetik kuvvet",
+   "en": "Electromagnetic force"
+  },
+  "text": {
+   "tr": "Yüklü parçacıklar arasında foton değiş tokuşuyla işler. Atomları, kimyayı ve ışığı mümkün kılar.",
+   "en": "Acts between charged particles through photon exchange. It makes atoms, chemistry and light possible."
+  },
+  "simple": {
+   "tr": "Elektrik ve mıknatıs kuvveti; fotonlar bu kuvvetin habercisidir.",
+   "en": "The electric and magnetic force; photons are its messengers."
+  }
+ },
+ "force_strong": {
+  "title": {
+   "tr": "Güçlü kuvvet",
+   "en": "Strong force"
+  },
+  "text": {
+   "tr": "Renk yükü taşıyan kuarklar ve gluonlar arasında işler. Protonları ve nötronları, ve çekirdeği bir arada tutar.",
+   "en": "Acts between colour-carrying quarks and gluons. It holds protons, neutrons and nuclei together."
+  },
+  "simple": {
+   "tr": "Kuarkları birbirine yapıştıran en güçlü kuvvet.",
+   "en": "The strongest force: it glues quarks together."
+  }
+ },
+ "force_weak": {
+  "title": {
+   "tr": "Zayıf kuvvet",
+   "en": "Weak force"
+  },
+  "text": {
+   "tr": "W ve Z bozonlarıyla işler. Parçacık türünü değiştirebilen tek kuvvettir: beta bozunması ve Güneş'in yanması onunla olur.",
+   "en": "Acts through the W and Z bosons. It is the only force that can change a particle's type: beta decay and the Sun's burning run on it."
+  },
+  "simple": {
+   "tr": "Parçacıkları başka parçacıklara dönüştürebilen kuvvet.",
+   "en": "The force that can turn particles into other particles."
+  }
+ },
+ "force_higgs": {
+  "title": {
+   "tr": "Higgs etkileşimi",
+   "en": "Higgs interaction"
+  },
+  "text": {
+   "tr": "Higgs alanıyla etkileşim temel parçacıklara kütle kazandırır. Etkileşim ne kadar güçlüyse kütle o kadar büyük.",
+   "en": "Interaction with the Higgs field gives elementary particles their mass. The stronger the coupling, the heavier the particle."
+  },
+  "simple": {
+   "tr": "Parçacıkların 'ağırlığını' belirleyen etkileşim.",
+   "en": "The interaction that decides a particle's 'weight'."
+  }
+ },
+ "line_fermion": {
+  "title": {
+   "tr": "Fermiyon çizgisi",
+   "en": "Fermion line"
+  },
+  "text": {
+   "tr": "Düz çizgi bir fermiyonu gösterir (kuark ya da lepton). Ok zaman yönündeyse parçacık, tersineyse karşıt parçacıktır.",
+   "en": "A straight line is a fermion (quark or lepton). An arrow along time means a particle, against time an antiparticle."
+  },
+  "simple": {
+   "tr": "Madde parçacığının yolu. Ok geriye bakıyorsa o karşıt maddedir.",
+   "en": "The path of a matter particle. If the arrow points backward, it is antimatter."
+  }
+ },
+ "line_photon": {
+  "title": {
+   "tr": "Foton çizgisi",
+   "en": "Photon line"
+  },
+  "text": {
+   "tr": "Dalgalı çizgi foton (ya da sanal foton) gösterir; elektromanyetik kuvveti taşır.",
+   "en": "A wavy line is a photon (or virtual photon); it carries the electromagnetic force."
+  },
+  "simple": {
+   "tr": "Işık ve elektrik haberi taşıyan dalga.",
+   "en": "The wave that carries news of light and electricity."
+  }
+ },
+ "line_gluon": {
+  "title": {
+   "tr": "Gluon çizgisi",
+   "en": "Gluon line"
+  },
+  "text": {
+   "tr": "Yaylı (sarmal) çizgi bir gluonu gösterir; güçlü kuvveti taşır.",
+   "en": "A coiled line is a gluon; it carries the strong force."
+  },
+  "simple": {
+   "tr": "Kuarkları bağlayan yay.",
+   "en": "The spring that ties quarks together."
+  }
+ },
+ "line_weak": {
+  "title": {
+   "tr": "W / Z çizgisi",
+   "en": "W / Z line"
+  },
+  "text": {
+   "tr": "Kalın dalgalı çizgi W veya Z bozonudur; zayıf kuvveti taşır. Çok ağır olduklarından kısa mesafe işler.",
+   "en": "A thick wavy line is a W or Z boson; it carries the weak force. They are so heavy that the force reaches only a short distance."
+  },
+  "simple": {
+   "tr": "Parçacık kimliğini değiştirebilen ağır haberci.",
+   "en": "The heavy messenger that can change a particle's identity."
+  }
+ },
+ "line_higgs": {
+  "title": {
+   "tr": "Higgs çizgisi",
+   "en": "Higgs line"
+  },
+  "text": {
+   "tr": "Kesikli çizgi Higgs bozonunu gösterir.",
+   "en": "A dashed line is the Higgs boson."
+  },
+  "simple": {
+   "tr": "Higgs bozonunun yolu.",
+   "en": "The path of the Higgs boson."
+  }
+ }
+}

@@ -1,0 +1,33 @@
+name: CI
+run-name: "v0.0.1 CI"
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Generated files are up to date
+        run: |
+          python3 tools/sync.py
+          git diff --exit-code
+      - name: Python tests
+        run: |
+          pip install pytest
+          pip install -e python
+          pytest -q python/tests
+      - name: Node tests
+        run: npm test --prefix node
+      - name: Rust tests
+        run: cargo test --manifest-path rust/Cargo.toml
+      - name: Cross-edition verification
+        run: python3 tools/verify.py

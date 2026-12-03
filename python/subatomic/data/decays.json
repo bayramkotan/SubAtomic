@@ -1,0 +1,343 @@
+{
+ "mu-": {
+  "lifetime_s": 2.197e-06,
+  "channels": [
+   {
+    "br": 100.0,
+    "products": [
+     "e-",
+     "anti_nu_e",
+     "nu_mu"
+    ]
+   }
+  ],
+  "rest": false
+ },
+ "mu+": {
+  "lifetime_s": 2.197e-06,
+  "channels": [
+   {
+    "br": 100.0,
+    "products": [
+     "e+",
+     "nu_e",
+     "anti_nu_mu"
+    ]
+   }
+  ],
+  "rest": false
+ },
+ "n": {
+  "lifetime_s": 878.4,
+  "channels": [
+   {
+    "br": 100.0,
+    "products": [
+     "p",
+     "e-",
+     "anti_nu_e"
+    ]
+   }
+  ],
+  "rest": false
+ },
+ "tau-": {
+  "lifetime_s": 2.903e-13,
+  "channels": [
+   {
+    "br": 17.39,
+    "products": [
+     "mu-",
+     "anti_nu_mu",
+     "nu_tau"
+    ]
+   },
+   {
+    "br": 17.82,
+    "products": [
+     "e-",
+     "anti_nu_e",
+     "nu_tau"
+    ]
+   },
+   {
+    "br": 10.82,
+    "products": [
+     "pi-",
+     "nu_tau"
+    ]
+   },
+   {
+    "br": 25.49,
+    "products": [
+     "pi-",
+     "pi0",
+     "nu_tau"
+    ]
+   }
+  ],
+  "rest": true
+ },
+ "pi+": {
+  "lifetime_s": 2.6033e-08,
+  "channels": [
+   {
+    "br": 99.988,
+    "products": [
+     "mu+",
+     "nu_mu"
+    ]
+   },
+   {
+    "br": 0.012,
+    "products": [
+     "e+",
+     "nu_e"
+    ]
+   }
+  ],
+  "rest": false
+ },
+ "pi-": {
+  "lifetime_s": 2.6033e-08,
+  "channels": [
+   {
+    "br": 99.988,
+    "products": [
+     "mu-",
+     "anti_nu_mu"
+    ]
+   },
+   {
+    "br": 0.012,
+    "products": [
+     "e-",
+     "anti_nu_e"
+    ]
+   }
+  ],
+  "rest": false
+ },
+ "pi0": {
+  "lifetime_s": 8.43e-17,
+  "channels": [
+   {
+    "br": 98.8,
+    "products": [
+     "gamma",
+     "gamma"
+    ]
+   },
+   {
+    "br": 1.2,
+    "products": [
+     "e+",
+     "e-",
+     "gamma"
+    ]
+   }
+  ],
+  "rest": false
+ },
+ "K+": {
+  "lifetime_s": 1.238e-08,
+  "channels": [
+   {
+    "br": 63.56,
+    "products": [
+     "mu+",
+     "nu_mu"
+    ]
+   },
+   {
+    "br": 20.67,
+    "products": [
+     "pi+",
+     "pi0"
+    ]
+   }
+  ],
+  "rest": true
+ },
+ "Lambda": {
+  "lifetime_s": 2.632e-10,
+  "channels": [
+   {
+    "br": 63.9,
+    "products": [
+     "p",
+     "pi-"
+    ]
+   },
+   {
+    "br": 35.8,
+    "products": [
+     "n",
+     "pi0"
+    ]
+   }
+  ],
+  "rest": true
+ },
+ "W+": {
+  "lifetime_s": 3.16e-25,
+  "channels": [
+   {
+    "br": 10.7,
+    "products": [
+     "e+",
+     "nu_e"
+    ]
+   },
+   {
+    "br": 10.6,
+    "products": [
+     "mu+",
+     "nu_mu"
+    ]
+   },
+   {
+    "br": 11.4,
+    "products": [
+     "tau+",
+     "nu_tau"
+    ]
+   },
+   {
+    "br": 67.3,
+    "products": [
+     "u",
+     "anti_d"
+    ],
+    "note": "hadrons"
+   }
+  ],
+  "rest": false
+ },
+ "Z": {
+  "lifetime_s": 2.64e-25,
+  "channels": [
+   {
+    "br": 3.36,
+    "products": [
+     "e-",
+     "e+"
+    ]
+   },
+   {
+    "br": 3.37,
+    "products": [
+     "mu-",
+     "mu+"
+    ]
+   },
+   {
+    "br": 3.37,
+    "products": [
+     "tau-",
+     "tau+"
+    ]
+   },
+   {
+    "br": 20.0,
+    "products": [
+     "nu_e",
+     "anti_nu_e"
+    ],
+    "note": "invisible"
+   },
+   {
+    "br": 69.9,
+    "products": [
+     "u",
+     "anti_u"
+    ],
+    "note": "hadrons"
+   }
+  ],
+  "rest": false
+ },
+ "H": {
+  "lifetime_s": 1.6e-22,
+  "channels": [
+   {
+    "br": 58.2,
+    "products": [
+     "b",
+     "anti_b"
+    ]
+   },
+   {
+    "br": 21.4,
+    "products": [
+     "W+",
+     "W-"
+    ],
+    "virtual": true
+   },
+   {
+    "br": 8.2,
+    "products": [
+     "g",
+     "g"
+    ]
+   },
+   {
+    "br": 6.3,
+    "products": [
+     "tau-",
+     "tau+"
+    ]
+   },
+   {
+    "br": 2.9,
+    "products": [
+     "c",
+     "anti_c"
+    ]
+   },
+   {
+    "br": 2.6,
+    "products": [
+     "Z",
+     "Z"
+    ],
+    "virtual": true
+   },
+   {
+    "br": 0.23,
+    "products": [
+     "gamma",
+     "gamma"
+    ]
+   }
+  ],
+  "rest": false
+ },
+ "t": {
+  "lifetime_s": 4.6e-25,
+  "channels": [
+   {
+    "br": 100.0,
+    "products": [
+     "W+",
+     "b"
+    ]
+   }
+  ],
+  "rest": false
+ },
+ "anti_t": {
+  "lifetime_s": 4.6e-25,
+  "channels": [
+   {
+    "br": 100.0,
+    "products": [
+     "W-",
+     "anti_b"
+    ]
+   }
+  ],
+  "rest": false
+ }
+}

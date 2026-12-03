@@ -1,0 +1,281 @@
+[
+ {
+  "id": "p",
+  "quarks": [
+   "u",
+   "u",
+   "d"
+  ],
+  "spin": "1/2",
+  "note": {
+   "tr": "Çekirdeğin pozitif yüklü yapı taşı. Bilinen en kararlı baryon.",
+   "en": "The positively charged building block of the nucleus. The most stable baryon known."
+  }
+ },
+ {
+  "id": "n",
+  "quarks": [
+   "u",
+   "d",
+   "d"
+  ],
+  "spin": "1/2",
+  "note": {
+   "tr": "Çekirdekte kararlıdır, serbestken yaklaşık 15 dakikada bozunur.",
+   "en": "Stable inside nuclei, but a free neutron decays in about 15 minutes."
+  }
+ },
+ {
+  "id": "anti_p",
+  "quarks": [
+   "anti_u",
+   "anti_u",
+   "anti_d"
+  ],
+  "spin": "1/2",
+  "note": {
+   "tr": "Protonun karşıt maddesi; 1955'te Bevatron'da üretildi.",
+   "en": "The antimatter twin of the proton; made at the Bevatron in 1955."
+  }
+ },
+ {
+  "id": "anti_n",
+  "quarks": [
+   "anti_u",
+   "anti_d",
+   "anti_d"
+  ],
+  "spin": "1/2",
+  "note": {
+   "tr": "Nötronun karşıt maddesi; 1956'da gözlendi.",
+   "en": "The antimatter twin of the neutron; observed in 1956."
+  }
+ },
+ {
+  "id": "Lambda",
+  "quarks": [
+   "u",
+   "d",
+   "s"
+  ],
+  "spin": "1/2",
+  "note": {
+   "tr": "İçinde garip kuark bulunan ilk baryonlardan biri.",
+   "en": "One of the first baryons found to contain a strange quark."
+  }
+ },
+ {
+  "id": "Sigma+",
+  "quarks": [
+   "u",
+   "u",
+   "s"
+  ],
+  "spin": "1/2",
+  "note": {
+   "tr": "Garip bir baryon; zayıf kuvvetle bozunur.",
+   "en": "A strange baryon that decays through the weak force."
+  }
+ },
+ {
+  "id": "Sigma-",
+  "quarks": [
+   "d",
+   "d",
+   "s"
+  ],
+  "spin": "1/2",
+  "note": {
+   "tr": "Garip bir baryon; negatif yüklü.",
+   "en": "A strange baryon with negative charge."
+  }
+ },
+ {
+  "id": "Xi0",
+  "quarks": [
+   "u",
+   "s",
+   "s"
+  ],
+  "spin": "1/2",
+  "note": {
+   "tr": "İki garip kuark içerir.",
+   "en": "Contains two strange quarks."
+  }
+ },
+ {
+  "id": "Xi-",
+  "quarks": [
+   "d",
+   "s",
+   "s"
+  ],
+  "spin": "1/2",
+  "note": {
+   "tr": "İki garip kuark içerir; negatif yüklü.",
+   "en": "Contains two strange quarks; negatively charged."
+  }
+ },
+ {
+  "id": "Omega-",
+  "quarks": [
+   "s",
+   "s",
+   "s"
+  ],
+  "spin": "3/2",
+  "note": {
+   "tr": "Gell-Mann 1962'de varlığını ve kütlesini önceden söyledi; 1964'te Brookhaven'da bulundu.",
+   "en": "Gell-Mann predicted its existence and mass in 1962; it was found at Brookhaven in 1964."
+  }
+ },
+ {
+  "id": "Delta++",
+  "quarks": [
+   "u",
+   "u",
+   "u"
+  ],
+  "spin": "3/2",
+  "note": {
+   "tr": "Üç özdeş kuark: bu yüzden renk yükü fikrine ihtiyaç duyuldu (Pauli ilkesi).",
+   "en": "Three identical quarks: the reason colour charge was needed (Pauli exclusion principle)."
+  }
+ },
+ {
+  "id": "Delta-",
+  "quarks": [
+   "d",
+   "d",
+   "d"
+  ],
+  "spin": "3/2",
+  "note": {
+   "tr": "Üç özdeş down kuarktan oluşan kısa ömürlü baryon.",
+   "en": "A short-lived baryon made of three identical down quarks."
+  }
+ },
+ {
+  "id": "pi+",
+  "quarks": [
+   "u",
+   "anti_d"
+  ],
+  "spin": "0",
+  "note": {
+   "tr": "Atom çekirdeğini bir arada tutan kuvvetin en hafif aracısı.",
+   "en": "The lightest messenger of the force that holds the nucleus together."
+  }
+ },
+ {
+  "id": "pi-",
+  "quarks": [
+   "d",
+   "anti_u"
+  ],
+  "spin": "0",
+  "note": {
+   "tr": "π⁺'nın karşıt parçacığı.",
+   "en": "The antiparticle of π⁺."
+  }
+ },
+ {
+  "id": "pi0",
+  "quarks": [
+   "u",
+   "anti_u"
+  ],
+  "spin": "0",
+  "note": {
+   "tr": "Gerçekte uū ve dd̄ karışımıdır; neredeyse hep iki fotona bozunur.",
+   "en": "In truth a mixture of uū and dd̄; it almost always decays to two photons."
+  }
+ },
+ {
+  "id": "pi0",
+  "quarks": [
+   "d",
+   "anti_d"
+  ],
+  "spin": "0",
+  "note": {
+   "tr": "Gerçekte uū ve dd̄ karışımıdır; neredeyse hep iki fotona bozunur.",
+   "en": "In truth a mixture of uū and dd̄; it almost always decays to two photons."
+  }
+ },
+ {
+  "id": "K+",
+  "quarks": [
+   "u",
+   "anti_s"
+  ],
+  "spin": "0",
+  "note": {
+   "tr": "İlk 'garip' parçacıklardan; 1947'de kozmik ışınlarda görüldü.",
+   "en": "One of the first 'strange' particles, seen in cosmic rays in 1947."
+  }
+ },
+ {
+  "id": "K-",
+  "quarks": [
+   "s",
+   "anti_u"
+  ],
+  "spin": "0",
+  "note": {
+   "tr": "K⁺'nın karşıt parçacığı.",
+   "en": "The antiparticle of K⁺."
+  }
+ },
+ {
+  "id": "K0",
+  "quarks": [
+   "d",
+   "anti_s"
+  ],
+  "spin": "0",
+  "note": {
+   "tr": "Nötr kaon; kendi karşıtına dönüşüp geri dönebilir.",
+   "en": "The neutral kaon; it can turn into its own antiparticle and back."
+  }
+ },
+ {
+  "id": "J/psi",
+  "quarks": [
+   "c",
+   "anti_c"
+  ],
+  "spin": "1",
+  "note": {
+   "tr": "1974'te iki ekibin aynı hafta bulduğu tılsım-karşıt tılsım çifti.",
+   "en": "The charm–anticharm pair found by two teams in the same week of 1974."
+  }
+ },
+ {
+  "id": "Upsilon",
+  "quarks": [
+   "b",
+   "anti_b"
+  ],
+  "spin": "1",
+  "note": {
+   "tr": "1977'de Fermilab'ta bulunan alt-karşıt alt çifti.",
+   "en": "The bottom–antibottom pair found at Fermilab in 1977."
+  }
+ },
+ {
+  "id": "Pc",
+  "quarks": [
+   "u",
+   "u",
+   "d",
+   "c",
+   "anti_c"
+  ],
+  "spin": "3/2",
+  "note": {
+   "tr": "2015'te LHCb'nin gördüğü beş kuarklı parçacık: kuark modeli bunu yasaklamıyor.",
+   "en": "The five-quark particle LHCb saw in 2015: the quark model never forbade it."
+  }
+ }
+]

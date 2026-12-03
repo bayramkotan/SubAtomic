@@ -1,0 +1,869 @@
+[
+ {
+  "id": "u",
+  "sym": "u",
+  "kind": "quark",
+  "q3": 2,
+  "b3": 1,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.00216,
+  "anti": "anti_u",
+  "name": {
+   "tr": "Yukarı kuark",
+   "en": "Up quark"
+  }
+ },
+ {
+  "id": "anti_u",
+  "sym": "ū",
+  "kind": "antiquark",
+  "q3": -2,
+  "b3": -1,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.00216,
+  "anti": "u",
+  "name": {
+   "tr": "Anti-yukarı kuark",
+   "en": "Up antiquark"
+  }
+ },
+ {
+  "id": "d",
+  "sym": "d",
+  "kind": "quark",
+  "q3": -1,
+  "b3": 1,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.00467,
+  "anti": "anti_d",
+  "name": {
+   "tr": "Aşağı kuark",
+   "en": "Down quark"
+  }
+ },
+ {
+  "id": "anti_d",
+  "sym": "d̄",
+  "kind": "antiquark",
+  "q3": 1,
+  "b3": -1,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.00467,
+  "anti": "d",
+  "name": {
+   "tr": "Anti-aşağı kuark",
+   "en": "Down antiquark"
+  }
+ },
+ {
+  "id": "s",
+  "sym": "s",
+  "kind": "quark",
+  "q3": -1,
+  "b3": 1,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": -1,
+  "m": 0.0934,
+  "anti": "anti_s",
+  "name": {
+   "tr": "Garip kuark",
+   "en": "Strange quark"
+  }
+ },
+ {
+  "id": "anti_s",
+  "sym": "s̄",
+  "kind": "antiquark",
+  "q3": 1,
+  "b3": -1,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 1,
+  "m": 0.0934,
+  "anti": "s",
+  "name": {
+   "tr": "Anti-garip kuark",
+   "en": "Strange antiquark"
+  }
+ },
+ {
+  "id": "c",
+  "sym": "c",
+  "kind": "quark",
+  "q3": 2,
+  "b3": 1,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 1.27,
+  "anti": "anti_c",
+  "name": {
+   "tr": "Tılsım kuark",
+   "en": "Charm quark"
+  }
+ },
+ {
+  "id": "anti_c",
+  "sym": "c̄",
+  "kind": "antiquark",
+  "q3": -2,
+  "b3": -1,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 1.27,
+  "anti": "c",
+  "name": {
+   "tr": "Anti-tılsım kuark",
+   "en": "Charm antiquark"
+  }
+ },
+ {
+  "id": "b",
+  "sym": "b",
+  "kind": "quark",
+  "q3": -1,
+  "b3": 1,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 4.18,
+  "anti": "anti_b",
+  "name": {
+   "tr": "Alt kuark",
+   "en": "Bottom quark"
+  }
+ },
+ {
+  "id": "anti_b",
+  "sym": "b̄",
+  "kind": "antiquark",
+  "q3": 1,
+  "b3": -1,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 4.18,
+  "anti": "b",
+  "name": {
+   "tr": "Anti-alt kuark",
+   "en": "Bottom antiquark"
+  }
+ },
+ {
+  "id": "t",
+  "sym": "t",
+  "kind": "quark",
+  "q3": 2,
+  "b3": 1,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 172.57,
+  "anti": "anti_t",
+  "name": {
+   "tr": "Üst kuark",
+   "en": "Top quark"
+  }
+ },
+ {
+  "id": "anti_t",
+  "sym": "t̄",
+  "kind": "antiquark",
+  "q3": -2,
+  "b3": -1,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 172.57,
+  "anti": "t",
+  "name": {
+   "tr": "Anti-üst kuark",
+   "en": "Top antiquark"
+  }
+ },
+ {
+  "id": "e-",
+  "sym": "e⁻",
+  "kind": "lepton",
+  "q3": -3,
+  "b3": 0,
+  "le": 1,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.000511,
+  "anti": "e+",
+  "name": {
+   "tr": "Elektron",
+   "en": "Electron"
+  }
+ },
+ {
+  "id": "e+",
+  "sym": "e⁺",
+  "kind": "antilepton",
+  "q3": 3,
+  "b3": 0,
+  "le": -1,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.000511,
+  "anti": "e-",
+  "name": {
+   "tr": "Pozitron",
+   "en": "Positron"
+  }
+ },
+ {
+  "id": "mu-",
+  "sym": "μ⁻",
+  "kind": "lepton",
+  "q3": -3,
+  "b3": 0,
+  "le": 0,
+  "lmu": 1,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.105658,
+  "anti": "mu+",
+  "name": {
+   "tr": "Müon",
+   "en": "Muon"
+  }
+ },
+ {
+  "id": "mu+",
+  "sym": "μ⁺",
+  "kind": "antilepton",
+  "q3": 3,
+  "b3": 0,
+  "le": 0,
+  "lmu": -1,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.105658,
+  "anti": "mu-",
+  "name": {
+   "tr": "Karşıt müon",
+   "en": "Antimuon"
+  }
+ },
+ {
+  "id": "tau-",
+  "sym": "τ⁻",
+  "kind": "lepton",
+  "q3": -3,
+  "b3": 0,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 1,
+  "S": 0,
+  "m": 1.77686,
+  "anti": "tau+",
+  "name": {
+   "tr": "Tau",
+   "en": "Tau"
+  }
+ },
+ {
+  "id": "tau+",
+  "sym": "τ⁺",
+  "kind": "antilepton",
+  "q3": 3,
+  "b3": 0,
+  "le": 0,
+  "lmu": 0,
+  "ltau": -1,
+  "S": 0,
+  "m": 1.77686,
+  "anti": "tau-",
+  "name": {
+   "tr": "Karşıt tau",
+   "en": "Antitau"
+  }
+ },
+ {
+  "id": "nu_e",
+  "sym": "νₑ",
+  "kind": "lepton",
+  "q3": 0,
+  "b3": 0,
+  "le": 1,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.0,
+  "anti": "anti_nu_e",
+  "name": {
+   "tr": "Elektron nötrinosu",
+   "en": "Electron neutrino"
+  }
+ },
+ {
+  "id": "anti_nu_e",
+  "sym": "ν̄ₑ",
+  "kind": "antilepton",
+  "q3": 0,
+  "b3": 0,
+  "le": -1,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.0,
+  "anti": "nu_e",
+  "name": {
+   "tr": "Elektron karşıt nötrinosu",
+   "en": "Electron antineutrino"
+  }
+ },
+ {
+  "id": "nu_mu",
+  "sym": "νμ",
+  "kind": "lepton",
+  "q3": 0,
+  "b3": 0,
+  "le": 0,
+  "lmu": 1,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.0,
+  "anti": "anti_nu_mu",
+  "name": {
+   "tr": "Müon nötrinosu",
+   "en": "Muon neutrino"
+  }
+ },
+ {
+  "id": "anti_nu_mu",
+  "sym": "ν̄μ",
+  "kind": "antilepton",
+  "q3": 0,
+  "b3": 0,
+  "le": 0,
+  "lmu": -1,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.0,
+  "anti": "nu_mu",
+  "name": {
+   "tr": "Müon karşıt nötrinosu",
+   "en": "Muon antineutrino"
+  }
+ },
+ {
+  "id": "nu_tau",
+  "sym": "ντ",
+  "kind": "lepton",
+  "q3": 0,
+  "b3": 0,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 1,
+  "S": 0,
+  "m": 0.0,
+  "anti": "anti_nu_tau",
+  "name": {
+   "tr": "Tau nötrinosu",
+   "en": "Tau neutrino"
+  }
+ },
+ {
+  "id": "anti_nu_tau",
+  "sym": "ν̄τ",
+  "kind": "antilepton",
+  "q3": 0,
+  "b3": 0,
+  "le": 0,
+  "lmu": 0,
+  "ltau": -1,
+  "S": 0,
+  "m": 0.0,
+  "anti": "nu_tau",
+  "name": {
+   "tr": "Tau karşıt nötrinosu",
+   "en": "Tau antineutrino"
+  }
+ },
+ {
+  "id": "gamma",
+  "sym": "γ",
+  "kind": "gauge",
+  "q3": 0,
+  "b3": 0,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.0,
+  "anti": "gamma",
+  "name": {
+   "tr": "Foton",
+   "en": "Photon"
+  }
+ },
+ {
+  "id": "g",
+  "sym": "g",
+  "kind": "gauge",
+  "q3": 0,
+  "b3": 0,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.0,
+  "anti": "g",
+  "name": {
+   "tr": "Gluon",
+   "en": "Gluon"
+  }
+ },
+ {
+  "id": "W+",
+  "sym": "W⁺",
+  "kind": "gauge",
+  "q3": 3,
+  "b3": 0,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 80.369,
+  "anti": "W-",
+  "name": {
+   "tr": "W⁺ bozonu",
+   "en": "W⁺ boson"
+  }
+ },
+ {
+  "id": "W-",
+  "sym": "W⁻",
+  "kind": "gauge",
+  "q3": -3,
+  "b3": 0,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 80.369,
+  "anti": "W+",
+  "name": {
+   "tr": "W⁻ bozonu",
+   "en": "W⁻ boson"
+  }
+ },
+ {
+  "id": "Z",
+  "sym": "Z⁰",
+  "kind": "gauge",
+  "q3": 0,
+  "b3": 0,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 91.1876,
+  "anti": "Z",
+  "name": {
+   "tr": "Z bozonu",
+   "en": "Z boson"
+  }
+ },
+ {
+  "id": "H",
+  "sym": "H⁰",
+  "kind": "scalar",
+  "q3": 0,
+  "b3": 0,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 125.2,
+  "anti": "H",
+  "name": {
+   "tr": "Higgs bozonu",
+   "en": "Higgs boson"
+  }
+ },
+ {
+  "id": "p",
+  "sym": "p",
+  "kind": "baryon",
+  "q3": 3,
+  "b3": 3,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.938272,
+  "anti": "anti_p",
+  "name": {
+   "tr": "Proton",
+   "en": "Proton"
+  }
+ },
+ {
+  "id": "anti_p",
+  "sym": "p̄",
+  "kind": "antibaryon",
+  "q3": -3,
+  "b3": -3,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.938272,
+  "anti": "p",
+  "name": {
+   "tr": "Karşıt proton",
+   "en": "Antiproton"
+  }
+ },
+ {
+  "id": "n",
+  "sym": "n",
+  "kind": "baryon",
+  "q3": 0,
+  "b3": 3,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.939565,
+  "anti": "anti_n",
+  "name": {
+   "tr": "Nötron",
+   "en": "Neutron"
+  }
+ },
+ {
+  "id": "anti_n",
+  "sym": "n̄",
+  "kind": "antibaryon",
+  "q3": 0,
+  "b3": -3,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.939565,
+  "anti": "n",
+  "name": {
+   "tr": "Karşıt nötron",
+   "en": "Antineutron"
+  }
+ },
+ {
+  "id": "pi+",
+  "sym": "π⁺",
+  "kind": "meson",
+  "q3": 3,
+  "b3": 0,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.13957,
+  "anti": "pi-",
+  "name": {
+   "tr": "Pi mezonu (π⁺)",
+   "en": "Pion (π⁺)"
+  }
+ },
+ {
+  "id": "pi-",
+  "sym": "π⁻",
+  "kind": "meson",
+  "q3": -3,
+  "b3": 0,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.13957,
+  "anti": "pi+",
+  "name": {
+   "tr": "Pi mezonu (π⁻)",
+   "en": "Pion (π⁻)"
+  }
+ },
+ {
+  "id": "pi0",
+  "sym": "π⁰",
+  "kind": "meson",
+  "q3": 0,
+  "b3": 0,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 0.134977,
+  "anti": "pi0",
+  "name": {
+   "tr": "Pi mezonu (π⁰)",
+   "en": "Pion (π⁰)"
+  }
+ },
+ {
+  "id": "K+",
+  "sym": "K⁺",
+  "kind": "meson",
+  "q3": 3,
+  "b3": 0,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 1,
+  "m": 0.493677,
+  "anti": "K-",
+  "name": {
+   "tr": "Kaon (K⁺)",
+   "en": "Kaon (K⁺)"
+  }
+ },
+ {
+  "id": "K-",
+  "sym": "K⁻",
+  "kind": "meson",
+  "q3": -3,
+  "b3": 0,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": -1,
+  "m": 0.493677,
+  "anti": "K+",
+  "name": {
+   "tr": "Kaon (K⁻)",
+   "en": "Kaon (K⁻)"
+  }
+ },
+ {
+  "id": "K0",
+  "sym": "K⁰",
+  "kind": "meson",
+  "q3": 0,
+  "b3": 0,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 1,
+  "m": 0.497611,
+  "anti": null,
+  "name": {
+   "tr": "Kaon (K⁰)",
+   "en": "Kaon (K⁰)"
+  }
+ },
+ {
+  "id": "Lambda",
+  "sym": "Λ",
+  "kind": "baryon",
+  "q3": 0,
+  "b3": 3,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": -1,
+  "m": 1.115683,
+  "anti": null,
+  "name": {
+   "tr": "Lambda (Λ)",
+   "en": "Lambda (Λ)"
+  }
+ },
+ {
+  "id": "Sigma+",
+  "sym": "Σ⁺",
+  "kind": "baryon",
+  "q3": 3,
+  "b3": 3,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": -1,
+  "m": 1.18937,
+  "anti": null,
+  "name": {
+   "tr": "Sigma (Σ⁺)",
+   "en": "Sigma (Σ⁺)"
+  }
+ },
+ {
+  "id": "Sigma-",
+  "sym": "Σ⁻",
+  "kind": "baryon",
+  "q3": -3,
+  "b3": 3,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": -1,
+  "m": 1.19745,
+  "anti": null,
+  "name": {
+   "tr": "Sigma (Σ⁻)",
+   "en": "Sigma (Σ⁻)"
+  }
+ },
+ {
+  "id": "Xi0",
+  "sym": "Ξ⁰",
+  "kind": "baryon",
+  "q3": 0,
+  "b3": 3,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": -2,
+  "m": 1.31486,
+  "anti": null,
+  "name": {
+   "tr": "Ksi (Ξ⁰)",
+   "en": "Xi (Ξ⁰)"
+  }
+ },
+ {
+  "id": "Xi-",
+  "sym": "Ξ⁻",
+  "kind": "baryon",
+  "q3": -3,
+  "b3": 3,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": -2,
+  "m": 1.32171,
+  "anti": null,
+  "name": {
+   "tr": "Ksi (Ξ⁻)",
+   "en": "Xi (Ξ⁻)"
+  }
+ },
+ {
+  "id": "Omega-",
+  "sym": "Ω⁻",
+  "kind": "baryon",
+  "q3": -3,
+  "b3": 3,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": -3,
+  "m": 1.67245,
+  "anti": null,
+  "name": {
+   "tr": "Omega (Ω⁻)",
+   "en": "Omega (Ω⁻)"
+  }
+ },
+ {
+  "id": "Delta++",
+  "sym": "Δ⁺⁺",
+  "kind": "baryon",
+  "q3": 6,
+  "b3": 3,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 1.232,
+  "anti": null,
+  "name": {
+   "tr": "Delta (Δ⁺⁺)",
+   "en": "Delta (Δ⁺⁺)"
+  }
+ },
+ {
+  "id": "Delta-",
+  "sym": "Δ⁻",
+  "kind": "baryon",
+  "q3": -3,
+  "b3": 3,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 1.232,
+  "anti": null,
+  "name": {
+   "tr": "Delta (Δ⁻)",
+   "en": "Delta (Δ⁻)"
+  }
+ },
+ {
+  "id": "J/psi",
+  "sym": "J/ψ",
+  "kind": "meson",
+  "q3": 0,
+  "b3": 0,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 3.0969,
+  "anti": "J/psi",
+  "name": {
+   "tr": "J/ψ mezonu",
+   "en": "J/ψ meson"
+  }
+ },
+ {
+  "id": "Upsilon",
+  "sym": "Υ",
+  "kind": "meson",
+  "q3": 0,
+  "b3": 0,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 9.4603,
+  "anti": "Upsilon",
+  "name": {
+   "tr": "Υ (Upsilon) mezonu",
+   "en": "Υ (Upsilon) meson"
+  }
+ },
+ {
+  "id": "Pc",
+  "sym": "Pc⁺",
+  "kind": "baryon",
+  "q3": 3,
+  "b3": 3,
+  "le": 0,
+  "lmu": 0,
+  "ltau": 0,
+  "S": 0,
+  "m": 4.45,
+  "anti": null,
+  "name": {
+   "tr": "Pentakuark (Pc⁺)",
+   "en": "Pentaquark (Pc⁺)"
+  }
+ }
+]

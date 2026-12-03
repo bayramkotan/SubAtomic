@@ -1,0 +1,36 @@
+{
+  "name": "subatomic-js",
+  "version": "0.0.1",
+  "description": "SubAtomic for Node.js: an educational particle-physics toolkit with a CLI, a conservation-law checker and the full web simulator.",
+  "main": "lib/index.js",
+  "bin": {
+    "subatomic": "bin/subatomic.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "web",
+    "README.md"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "keywords": [
+    "physics",
+    "particle-physics",
+    "standard-model",
+    "feynman",
+    "education",
+    "simulator"
+  ],
+  "author": "Bayram Kotan",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bayramkotan/SubAtomic.git"
+  },
+  "homepage": "https://github.com/bayramkotan/SubAtomic#readme"
+}

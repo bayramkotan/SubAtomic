@@ -1,0 +1,720 @@
+[
+ {
+  "id": "ee_mumu",
+  "cat": "QED",
+  "eq": "e⁻ + e⁺ → γ*/Z → μ⁻ + μ⁺",
+  "coupling": "α ≈ 1/137",
+  "title": {
+   "tr": "e⁺e⁻ → μ⁺μ⁻",
+   "en": "e⁺e⁻ → μ⁺μ⁻"
+  },
+  "desc": {
+   "tr": "Elektron ve pozitron yok olup sanal bir foton (ya da Z) oluşturur; bu da bir müon çiftine dönüşür. Her köşede bir α'nın karekökü çarpılır; olasılık α²'ye orantılıdır.",
+   "en": "An electron and positron annihilate into a virtual photon (or Z), which becomes a muon pair. Each vertex brings a factor √α, so the probability scales with α²."
+  },
+  "simple": {
+   "tr": "Madde ve karşıt madde buluşup kısa süre saf enerji olur; sonra bu enerjiden yeni bir madde-karşıt madde çifti doğar. Çizgideki dalga, o kısa ömürlü enerjidir.",
+   "en": "Matter and antimatter meet and briefly become pure energy; from that energy a new matter–antimatter pair is born. The wavy line is that short-lived energy."
+  },
+  "nodes": [
+   {
+    "id": "a",
+    "x": 0.07,
+    "y": 0.22,
+    "ext": true
+   },
+   {
+    "id": "b",
+    "x": 0.07,
+    "y": 0.78,
+    "ext": true
+   },
+   {
+    "id": "v1",
+    "x": 0.36,
+    "y": 0.5
+   },
+   {
+    "id": "v2",
+    "x": 0.64,
+    "y": 0.5
+   },
+   {
+    "id": "c",
+    "x": 0.93,
+    "y": 0.22,
+    "ext": true
+   },
+   {
+    "id": "d",
+    "x": 0.93,
+    "y": 0.78,
+    "ext": true
+   }
+  ],
+  "lines": [
+   {
+    "from": "a",
+    "to": "v1",
+    "kind": "fermion",
+    "label": "e⁻",
+    "flow": 1
+   },
+   {
+    "from": "b",
+    "to": "v1",
+    "kind": "fermion",
+    "label": "e⁺",
+    "flow": -1
+   },
+   {
+    "from": "v1",
+    "to": "v2",
+    "kind": "photon",
+    "label": "γ*/Z",
+    "flow": 0,
+    "virtual": true
+   },
+   {
+    "from": "v2",
+    "to": "c",
+    "kind": "fermion",
+    "label": "μ⁻",
+    "flow": 1
+   },
+   {
+    "from": "v2",
+    "to": "d",
+    "kind": "fermion",
+    "label": "μ⁺",
+    "flow": -1
+   }
+  ],
+  "ascii": [
+   " e⁻  ──►──╮              ╭──►── μ⁻",
+   "          ●~~~~ γ*/Z ~~~~●",
+   " e⁺  ──◄──╯              ╰──◄── μ⁺"
+  ]
+ },
+ {
+  "id": "moller",
+  "cat": "QED",
+  "eq": "e⁻ + e⁻ → e⁻ + e⁻",
+  "coupling": "α ≈ 1/137",
+  "title": {
+   "tr": "Møller saçılması",
+   "en": "Møller scattering"
+  },
+  "desc": {
+   "tr": "İki elektron sanal bir foton değiş tokuş ederek birbirini iter. Foton uzay benzeri çizilir: zaman çizgisinde iki köşe aynı anda.",
+   "en": "Two electrons repel each other by exchanging a virtual photon. The photon is drawn spacelike: both vertices at the same moment."
+  },
+  "simple": {
+   "tr": "İki elektron birbirine topla oynar gibi bir foton atıp tutar; her atış onları birbirinden uzaklaştırır.",
+   "en": "Two electrons play catch with a photon; every throw pushes them apart."
+  },
+  "nodes": [
+   {
+    "id": "a",
+    "x": 0.07,
+    "y": 0.15,
+    "ext": true
+   },
+   {
+    "id": "b",
+    "x": 0.07,
+    "y": 0.85,
+    "ext": true
+   },
+   {
+    "id": "v1",
+    "x": 0.5,
+    "y": 0.3,
+    "t": 0.5
+   },
+   {
+    "id": "v2",
+    "x": 0.5,
+    "y": 0.7,
+    "t": 0.5
+   },
+   {
+    "id": "c",
+    "x": 0.93,
+    "y": 0.15,
+    "ext": true
+   },
+   {
+    "id": "d",
+    "x": 0.93,
+    "y": 0.85,
+    "ext": true
+   }
+  ],
+  "lines": [
+   {
+    "from": "a",
+    "to": "v1",
+    "kind": "fermion",
+    "label": "e⁻",
+    "flow": 1
+   },
+   {
+    "from": "v1",
+    "to": "c",
+    "kind": "fermion",
+    "label": "e⁻",
+    "flow": 1
+   },
+   {
+    "from": "b",
+    "to": "v2",
+    "kind": "fermion",
+    "label": "e⁻",
+    "flow": 1
+   },
+   {
+    "from": "v2",
+    "to": "d",
+    "kind": "fermion",
+    "label": "e⁻",
+    "flow": 1
+   },
+   {
+    "from": "v1",
+    "to": "v2",
+    "kind": "photon",
+    "label": "γ*",
+    "flow": 0,
+    "virtual": true
+   }
+  ],
+  "ascii": [
+   " e⁻ ──►────●────►── e⁻",
+   "           ┊ γ*",
+   " e⁻ ──►────●────►── e⁻"
+  ]
+ },
+ {
+  "id": "compton",
+  "cat": "QED",
+  "eq": "e⁻ + γ → e⁻ + γ",
+  "coupling": "α ≈ 1/137",
+  "title": {
+   "tr": "Compton saçılması",
+   "en": "Compton scattering"
+  },
+  "desc": {
+   "tr": "Foton bir elektrona çarpıp yönünü ve enerjisini değiştirerek saçılır. 1923'te Compton ışığın parçacık gibi momentum taşıdığını bununla gösterdi.",
+   "en": "A photon bounces off an electron, changing direction and energy. In 1923 Compton used this to show light carries momentum like a particle."
+  },
+  "simple": {
+   "tr": "Işık paketi bir elektrona bilardo topu gibi çarpar ve biraz enerjisini ona verir.",
+   "en": "A packet of light hits an electron like a billiard ball and gives it some of its energy."
+  },
+  "nodes": [
+   {
+    "id": "a",
+    "x": 0.07,
+    "y": 0.2,
+    "ext": true
+   },
+   {
+    "id": "b",
+    "x": 0.07,
+    "y": 0.8,
+    "ext": true
+   },
+   {
+    "id": "v1",
+    "x": 0.36,
+    "y": 0.55
+   },
+   {
+    "id": "v2",
+    "x": 0.64,
+    "y": 0.55
+   },
+   {
+    "id": "c",
+    "x": 0.93,
+    "y": 0.2,
+    "ext": true
+   },
+   {
+    "id": "d",
+    "x": 0.93,
+    "y": 0.8,
+    "ext": true
+   }
+  ],
+  "lines": [
+   {
+    "from": "a",
+    "to": "v1",
+    "kind": "photon",
+    "label": "γ",
+    "flow": 0
+   },
+   {
+    "from": "b",
+    "to": "v1",
+    "kind": "fermion",
+    "label": "e⁻",
+    "flow": 1
+   },
+   {
+    "from": "v1",
+    "to": "v2",
+    "kind": "fermion",
+    "label": "e⁻*",
+    "flow": 1,
+    "virtual": true
+   },
+   {
+    "from": "v2",
+    "to": "c",
+    "kind": "photon",
+    "label": "γ",
+    "flow": 0
+   },
+   {
+    "from": "v2",
+    "to": "d",
+    "kind": "fermion",
+    "label": "e⁻",
+    "flow": 1
+   }
+  ],
+  "ascii": [
+   " γ  ~~~~~~╮               ╭~~~~~~ γ",
+   "          ●──►─ e⁻* ─►───●",
+   " e⁻ ──►───╯               ╰───►── e⁻"
+  ]
+ },
+ {
+  "id": "beta_minus",
+  "cat": "weak",
+  "eq": "d → u + W⁻ → u + e⁻ + ν̄ₑ",
+  "coupling": "G_F ≈ 1,17×10⁻⁵ GeV⁻²",
+  "title": {
+   "tr": "β⁻ bozunması (kuark düzeyi)",
+   "en": "β⁻ decay (quark level)"
+  },
+  "desc": {
+   "tr": "Nötron içindeki bir down kuark, W⁻ yayarak up kuarka dönüşür; W⁻ da bir elektrona ve elektron karşıt nötrinosuna bozunur. Diğer iki kuark seyirci kalır ve çizilmemiştir.",
+   "en": "A down quark inside a neutron emits a W⁻ and becomes an up quark; the W⁻ decays to an electron and an electron antineutrino. The other two quarks are spectators and not drawn."
+  },
+  "simple": {
+   "tr": "Nötronun içindeki bir kuark kimlik değiştirir ve geriye bir elektron ile bir hayalet nötrino fırlatır. Sonuçta nötron proton olur.",
+   "en": "One quark inside the neutron changes identity and flings out an electron and a ghostly neutrino. The neutron ends up as a proton."
+  },
+  "nodes": [
+   {
+    "id": "a",
+    "x": 0.07,
+    "y": 0.5,
+    "ext": true
+   },
+   {
+    "id": "v1",
+    "x": 0.34,
+    "y": 0.5
+   },
+   {
+    "id": "c",
+    "x": 0.93,
+    "y": 0.2,
+    "ext": true
+   },
+   {
+    "id": "v2",
+    "x": 0.62,
+    "y": 0.72
+   },
+   {
+    "id": "e",
+    "x": 0.93,
+    "y": 0.56,
+    "ext": true
+   },
+   {
+    "id": "f",
+    "x": 0.93,
+    "y": 0.92,
+    "ext": true
+   }
+  ],
+  "lines": [
+   {
+    "from": "a",
+    "to": "v1",
+    "kind": "fermion",
+    "label": "d",
+    "flow": 1
+   },
+   {
+    "from": "v1",
+    "to": "c",
+    "kind": "fermion",
+    "label": "u",
+    "flow": 1
+   },
+   {
+    "from": "v1",
+    "to": "v2",
+    "kind": "weak",
+    "label": "W⁻",
+    "flow": 0,
+    "virtual": true
+   },
+   {
+    "from": "v2",
+    "to": "e",
+    "kind": "fermion",
+    "label": "e⁻",
+    "flow": 1
+   },
+   {
+    "from": "v2",
+    "to": "f",
+    "kind": "fermion",
+    "label": "ν̄ₑ",
+    "flow": -1
+   }
+  ],
+  "ascii": [
+   " d ──►────●────►── u",
+   "           ╲",
+   "            ~~ W⁻ ~~●────►── e⁻",
+   "                     ╲",
+   "                      ╰──◄── ν̄ₑ"
+  ]
+ },
+ {
+  "id": "drell_yan",
+  "cat": "weak",
+  "eq": "q + q̄ → Z/γ* → μ⁻ + μ⁺",
+  "coupling": "α, α_W",
+  "title": {
+   "tr": "Drell-Yan süreci",
+   "en": "Drell–Yan process"
+  },
+  "desc": {
+   "tr": "LHC'de iki protondan gelen kuark ve karşıt kuark yok olup bir Z (ya da sanal foton) oluşturur; bu da müon çiftine dönüşür. Müon çiftinin kütlesinde 91 GeV'de Z tepesi görünür.",
+   "en": "At the LHC a quark and antiquark from two protons annihilate into a Z (or virtual photon), which turns into a muon pair. The muon-pair mass shows the Z peak at 91 GeV."
+  },
+  "simple": {
+   "tr": "İki protonun içinden bir kuark ile onun karşıt ikizi birbirini yok eder; ortaya çıkan ağır haberci hemen iki müona dağılır. Dedektör müonları yakalar.",
+   "en": "A quark from one proton and an antiquark from the other cancel each other; the heavy messenger that appears instantly splits into two muons, which the detector catches."
+  },
+  "nodes": [
+   {
+    "id": "a",
+    "x": 0.07,
+    "y": 0.22,
+    "ext": true
+   },
+   {
+    "id": "b",
+    "x": 0.07,
+    "y": 0.78,
+    "ext": true
+   },
+   {
+    "id": "v1",
+    "x": 0.36,
+    "y": 0.5
+   },
+   {
+    "id": "v2",
+    "x": 0.64,
+    "y": 0.5
+   },
+   {
+    "id": "c",
+    "x": 0.93,
+    "y": 0.22,
+    "ext": true
+   },
+   {
+    "id": "d",
+    "x": 0.93,
+    "y": 0.78,
+    "ext": true
+   }
+  ],
+  "lines": [
+   {
+    "from": "a",
+    "to": "v1",
+    "kind": "fermion",
+    "label": "q",
+    "flow": 1
+   },
+   {
+    "from": "b",
+    "to": "v1",
+    "kind": "fermion",
+    "label": "q̄",
+    "flow": -1
+   },
+   {
+    "from": "v1",
+    "to": "v2",
+    "kind": "weak",
+    "label": "Z/γ*",
+    "flow": 0,
+    "virtual": true
+   },
+   {
+    "from": "v2",
+    "to": "c",
+    "kind": "fermion",
+    "label": "μ⁻",
+    "flow": 1
+   },
+   {
+    "from": "v2",
+    "to": "d",
+    "kind": "fermion",
+    "label": "μ⁺",
+    "flow": -1
+   }
+  ],
+  "ascii": [
+   " q   ──►──╮              ╭──►── μ⁻",
+   "          ●~~~~ Z/γ* ~~~~●",
+   " q̄   ──◄──╯              ╰──◄── μ⁺"
+  ]
+ },
+ {
+  "id": "gg_higgs",
+  "cat": "Higgs",
+  "eq": "g + g → (t döngüsü) → H⁰",
+  "coupling": "y_t ≈ 1",
+  "title": {
+   "tr": "Higgs üretimi: gg → H",
+   "en": "Higgs production: gg → H"
+  },
+  "desc": {
+   "tr": "Gluonlar kütlesiz olduğundan Higgs'e doğrudan bağlanamaz; ağır bir üst kuark döngüsü üzerinden bağlanırlar. Bu yol LHC'de Higgs üretiminin yaklaşık %90'ını oluşturur.",
+   "en": "Gluons are massless and cannot couple to the Higgs directly; they do it through a loop of heavy top quarks. This channel makes roughly 90% of the Higgs bosons at the LHC."
+  },
+  "simple": {
+   "tr": "İki gluon doğrudan Higgs'i doğuramaz; araya ağır bir üst kuark girer ve Higgs ile gluonlar arasında 'tercüman' olur.",
+   "en": "Two gluons cannot make a Higgs directly; a heavy top quark steps in and acts as the translator between gluons and the Higgs."
+  },
+  "nodes": [
+   {
+    "id": "a",
+    "x": 0.07,
+    "y": 0.2,
+    "ext": true
+   },
+   {
+    "id": "b",
+    "x": 0.07,
+    "y": 0.8,
+    "ext": true
+   },
+   {
+    "id": "v1",
+    "x": 0.32,
+    "y": 0.25
+   },
+   {
+    "id": "v2",
+    "x": 0.32,
+    "y": 0.75
+   },
+   {
+    "id": "v3",
+    "x": 0.6,
+    "y": 0.5
+   },
+   {
+    "id": "h",
+    "x": 0.93,
+    "y": 0.5,
+    "ext": true
+   }
+  ],
+  "lines": [
+   {
+    "from": "a",
+    "to": "v1",
+    "kind": "gluon",
+    "label": "g",
+    "flow": 0
+   },
+   {
+    "from": "b",
+    "to": "v2",
+    "kind": "gluon",
+    "label": "g",
+    "flow": 0
+   },
+   {
+    "from": "v1",
+    "to": "v2",
+    "kind": "fermion",
+    "label": "t",
+    "flow": 1,
+    "virtual": true
+   },
+   {
+    "from": "v2",
+    "to": "v3",
+    "kind": "fermion",
+    "label": "t",
+    "flow": 1,
+    "virtual": true
+   },
+   {
+    "from": "v3",
+    "to": "v1",
+    "kind": "fermion",
+    "label": "t",
+    "flow": 1,
+    "virtual": true
+   },
+   {
+    "from": "v3",
+    "to": "h",
+    "kind": "higgs",
+    "label": "H⁰",
+    "flow": 0
+   }
+  ],
+  "ascii": [
+   " g ~~~~~~●──◄──╮",
+   "         │ t    ●┄┄┄┄┄ H⁰",
+   " g ~~~~~~●──►──╯"
+  ]
+ },
+ {
+  "id": "three_jet",
+  "cat": "QCD",
+  "eq": "e⁺ + e⁻ → γ* → q + q̄ + g",
+  "coupling": "α_s ≈ 0,12",
+  "title": {
+   "tr": "Üç jetli olay",
+   "en": "Three-jet event"
+  },
+  "desc": {
+   "tr": "Çıkan kuarklardan biri bir gluon yayar. Dedektörde iki yerine üç jet görülür. 1979'da PETRA'da bu olaylar gluonun ilk doğrudan kanıtıydı.",
+   "en": "One of the outgoing quarks radiates a gluon. The detector sees three jets instead of two. At PETRA in 1979 these events were the first direct evidence of the gluon."
+  },
+  "simple": {
+   "tr": "Bir kuark fırlarken gluon 'tükürür'. Dedektör iki yerine üç demet parçacık görür; üçüncü demet gluondan gelir.",
+   "en": "As a quark flies off it 'spits out' a gluon. The detector sees three sprays of particles instead of two; the third comes from the gluon."
+  },
+  "nodes": [
+   {
+    "id": "a",
+    "x": 0.07,
+    "y": 0.2,
+    "ext": true
+   },
+   {
+    "id": "b",
+    "x": 0.07,
+    "y": 0.8,
+    "ext": true
+   },
+   {
+    "id": "v1",
+    "x": 0.25,
+    "y": 0.5
+   },
+   {
+    "id": "v2",
+    "x": 0.45,
+    "y": 0.5
+   },
+   {
+    "id": "v3",
+    "x": 0.65,
+    "y": 0.3
+   },
+   {
+    "id": "c",
+    "x": 0.93,
+    "y": 0.12,
+    "ext": true
+   },
+   {
+    "id": "g",
+    "x": 0.93,
+    "y": 0.4,
+    "ext": true
+   },
+   {
+    "id": "d",
+    "x": 0.93,
+    "y": 0.88,
+    "ext": true
+   }
+  ],
+  "lines": [
+   {
+    "from": "a",
+    "to": "v1",
+    "kind": "fermion",
+    "label": "e⁻",
+    "flow": 1
+   },
+   {
+    "from": "b",
+    "to": "v1",
+    "kind": "fermion",
+    "label": "e⁺",
+    "flow": -1
+   },
+   {
+    "from": "v1",
+    "to": "v2",
+    "kind": "photon",
+    "label": "γ*",
+    "flow": 0,
+    "virtual": true
+   },
+   {
+    "from": "v2",
+    "to": "v3",
+    "kind": "fermion",
+    "label": "q",
+    "flow": 1,
+    "virtual": true
+   },
+   {
+    "from": "v3",
+    "to": "c",
+    "kind": "fermion",
+    "label": "q",
+    "flow": 1
+   },
+   {
+    "from": "v3",
+    "to": "g",
+    "kind": "gluon",
+    "label": "g",
+    "flow": 0
+   },
+   {
+    "from": "v2",
+    "to": "d",
+    "kind": "fermion",
+    "label": "q̄",
+    "flow": -1
+   }
+  ],
+  "ascii": [
+   " e⁻ ──►──╮                  ╭──►── q",
+   "         ●~~~~ γ* ~~~~●──►──●",
+   " e⁺ ──◄──╯             ╲     ╰~~~~~~ g",
+   "                        ╰────◄────── q̄"
+  ]
+ }
+]

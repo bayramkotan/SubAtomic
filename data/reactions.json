@@ -1,0 +1,632 @@
+[
+ {
+  "id": "beta_minus",
+  "kind": "decay",
+  "in": [
+   "n"
+  ],
+  "out": [
+   "p",
+   "e-",
+   "anti_nu_e"
+  ],
+  "title": {
+   "tr": "Nötronun β⁻ bozunması",
+   "en": "Neutron β⁻ decay"
+  },
+  "note": {
+   "tr": "Serbest nötron yaklaşık 15 dakikada protona, elektrona ve elektron karşıt nötrinosuna bozunur. Karşıt nötrino, elektron lepton sayısını dengeler.",
+   "en": "A free neutron decays in about 15 minutes into a proton, an electron and an electron antineutrino. The antineutrino balances the electron lepton number."
+  }
+ },
+ {
+  "id": "muon_decay",
+  "kind": "decay",
+  "in": [
+   "mu-"
+  ],
+  "out": [
+   "e-",
+   "anti_nu_e",
+   "nu_mu"
+  ],
+  "title": {
+   "tr": "Müon bozunması",
+   "en": "Muon decay"
+  },
+  "note": {
+   "tr": "Müon, bir elektrona ve iki nötrinoya dönüşür: biri müon ailesinin sayısını, biri elektron ailesinin sayısını dengeler.",
+   "en": "The muon becomes an electron and two neutrinos: one balances the muon family number, the other the electron family number."
+  }
+ },
+ {
+  "id": "pion_decay",
+  "kind": "decay",
+  "in": [
+   "pi+"
+  ],
+  "out": [
+   "mu+",
+   "nu_mu"
+  ],
+  "title": {
+   "tr": "π⁺ bozunması",
+   "en": "π⁺ decay"
+  },
+  "note": {
+   "tr": "Yüklü pion neredeyse her zaman bir müon ve müon nötrinosuna bozunur. Elektrona bozunma çok daha nadirdir.",
+   "en": "A charged pion almost always decays to a muon and a muon neutrino. Decaying to an electron is far rarer."
+  }
+ },
+ {
+  "id": "pion0_decay",
+  "kind": "decay",
+  "in": [
+   "pi0"
+  ],
+  "out": [
+   "gamma",
+   "gamma"
+  ],
+  "title": {
+   "tr": "π⁰ → iki foton",
+   "en": "π⁰ → two photons"
+  },
+  "note": {
+   "tr": "Nötr pion elektromanyetik etkileşimle yaklaşık 10⁻¹⁶ saniyede iki fotona bozunur.",
+   "en": "The neutral pion decays through the electromagnetic force into two photons in about 10⁻¹⁶ seconds."
+  }
+ },
+ {
+  "id": "tau_decay",
+  "kind": "decay",
+  "in": [
+   "tau-"
+  ],
+  "out": [
+   "mu-",
+   "anti_nu_mu",
+   "nu_tau"
+  ],
+  "title": {
+   "tr": "Tau → müon",
+   "en": "Tau → muon"
+  },
+  "note": {
+   "tr": "Tau, daha hafif bir lepton ve iki nötrinoya bozunur; tau ailesi sayısı ντ ile taşınır.",
+   "en": "The tau decays to a lighter lepton and two neutrinos; the tau family number is carried away by ντ."
+  }
+ },
+ {
+  "id": "w_decay",
+  "kind": "decay",
+  "in": [
+   "W+"
+  ],
+  "out": [
+   "e+",
+   "nu_e"
+  ],
+  "title": {
+   "tr": "W⁺ → pozitron + nötrino",
+   "en": "W⁺ → positron + neutrino"
+  },
+  "note": {
+   "tr": "W bozonu ağırdır (80 GeV) ve ~10⁻²⁵ saniyede bozunur; her lepton ailesine yaklaşık %11 olasılıkla.",
+   "en": "The W boson is heavy (80 GeV) and decays in ~10⁻²⁵ s, to each lepton family about 11% of the time."
+  }
+ },
+ {
+  "id": "top_decay",
+  "kind": "decay",
+  "in": [
+   "t"
+  ],
+  "out": [
+   "W+",
+   "b"
+  ],
+  "title": {
+   "tr": "Üst kuark bozunması",
+   "en": "Top quark decay"
+  },
+  "note": {
+   "tr": "Üst kuark hemen her zaman bir W⁺ ve bir alt kuarka bozunur; hadronlaşamayacak kadar çabuk.",
+   "en": "The top quark decays almost always to a W⁺ and a bottom quark, too quickly to form hadrons."
+  }
+ },
+ {
+  "id": "lambda_decay",
+  "kind": "decay",
+  "in": [
+   "Lambda"
+  ],
+  "out": [
+   "p",
+   "pi-"
+  ],
+  "title": {
+   "tr": "Λ bozunması",
+   "en": "Λ decay"
+  },
+  "note": {
+   "tr": "Garip kuark içeren Λ, zayıf kuvvetle protona ve π⁻'ye bozunur. Gariplik değişir: bu yüzden yavaştır.",
+   "en": "The strange Λ decays through the weak force to a proton and a π⁻. Strangeness changes, which is why it is slow."
+  }
+ },
+ {
+  "id": "kaon_decay",
+  "kind": "decay",
+  "in": [
+   "K+"
+  ],
+  "out": [
+   "mu+",
+   "nu_mu"
+  ],
+  "title": {
+   "tr": "K⁺ bozunması",
+   "en": "K⁺ decay"
+  },
+  "note": {
+   "tr": "Kaonun en sık bozunma kanalı (~%64). Gariplik kaybolur, bu yüzden yalnızca zayıf kuvvet yapabilir.",
+   "en": "The kaon's most common channel (~64%). Strangeness disappears, so only the weak force can do it."
+  }
+ },
+ {
+  "id": "higgs_gammagamma",
+  "kind": "decay",
+  "in": [
+   "H"
+  ],
+  "out": [
+   "gamma",
+   "gamma"
+  ],
+  "title": {
+   "tr": "H → γγ",
+   "en": "H → γγ"
+  },
+  "note": {
+   "tr": "Higgs'in nadir ama temiz kanalı (~%0,23). 2012 keşfinin ana kanallarından biri.",
+   "en": "A rare but clean Higgs channel (~0.23%), one of the key channels in the 2012 discovery."
+  }
+ },
+ {
+  "id": "annihilation",
+  "kind": "collision",
+  "in": [
+   "e-",
+   "e+"
+  ],
+  "out": [
+   "gamma",
+   "gamma"
+  ],
+  "title": {
+   "tr": "Elektron-pozitron yok oluşu",
+   "en": "Electron–positron annihilation"
+  },
+  "note": {
+   "tr": "Madde ve karşıt madde karşılaşınca iki foton olarak ışığa dönüşür. PET tarayıcıları bu fotonları kullanır.",
+   "en": "When matter meets antimatter, both turn into light as two photons. PET scanners use these photons."
+  },
+  "sqrt_s": 0.0011
+ },
+ {
+  "id": "ee_mumu",
+  "kind": "collision",
+  "in": [
+   "e-",
+   "e+"
+  ],
+  "out": [
+   "mu-",
+   "mu+"
+  ],
+  "title": {
+   "tr": "e⁺e⁻ → μ⁺μ⁻",
+   "en": "e⁺e⁻ → μ⁺μ⁻"
+  },
+  "note": {
+   "tr": "Bir sanal foton (veya Z) aracılığıyla elektron çiftinden müon çifti doğar. Fizikçilerin en çok sınadığı süreçlerden biri.",
+   "en": "A virtual photon (or Z) turns an electron pair into a muon pair. One of the most heavily tested processes in physics."
+  },
+  "sqrt_s": 10.0
+ },
+ {
+  "id": "pair_production",
+  "kind": "collision",
+  "in": [
+   "gamma",
+   "gamma"
+  ],
+  "out": [
+   "e-",
+   "e+"
+  ],
+  "title": {
+   "tr": "Çift oluşumu",
+   "en": "Pair production"
+  },
+  "note": {
+   "tr": "İki yeterince enerjili foton bir elektron-pozitron çiftine dönüşür: E = mc²'nin doğrudan görünümü. Eşik 1,022 MeV.",
+   "en": "Two energetic photons turn into an electron–positron pair: E = mc² made visible. Threshold 1.022 MeV."
+  },
+  "sqrt_s": 0.002
+ },
+ {
+  "id": "pp_pi0",
+  "kind": "collision",
+  "in": [
+   "p",
+   "p"
+  ],
+  "out": [
+   "p",
+   "p",
+   "pi0"
+  ],
+  "title": {
+   "tr": "p p → p p π⁰",
+   "en": "p p → p p π⁰"
+  },
+  "note": {
+   "tr": "Çarpışma enerjisi kütleye dönüşür: iki protondan iki proton ve yeni bir π⁰ çıkar. Eşik ≈ 2,01 GeV.",
+   "en": "Collision energy turns into mass: two protons come out plus a new π⁰. Threshold ≈ 2.01 GeV."
+  },
+  "sqrt_s": 2.2
+ },
+ {
+  "id": "pp_npi",
+  "kind": "collision",
+  "in": [
+   "p",
+   "p"
+  ],
+  "out": [
+   "p",
+   "n",
+   "pi+"
+  ],
+  "title": {
+   "tr": "p p → p n π⁺",
+   "en": "p p → p n π⁺"
+  },
+  "note": {
+   "tr": "Yük korunur: giren +2, çıkan +1 (p) + 0 (n) + 1 (π⁺) = +2. Eşik ≈ 2,02 GeV.",
+   "en": "Charge is conserved: +2 in, +1 (p) + 0 (n) + 1 (π⁺) = +2 out. Threshold ≈ 2.02 GeV."
+  },
+  "sqrt_s": 2.3
+ },
+ {
+  "id": "antiproton_creation",
+  "kind": "collision",
+  "in": [
+   "p",
+   "p"
+  ],
+  "out": [
+   "p",
+   "p",
+   "p",
+   "anti_p"
+  ],
+  "title": {
+   "tr": "Karşıt proton üretimi",
+   "en": "Antiproton creation"
+  },
+  "note": {
+   "tr": "1955'te Bevatron'da karşıt proton böyle üretildi. Baryon sayısı korunur (+2 → +2) ama eşik yüksektir: ≈ 5,63 GeV.",
+   "en": "This is how the antiproton was made at the Bevatron in 1955. Baryon number is conserved (+2 → +2), but the threshold is high: ≈ 5.63 GeV."
+  },
+  "sqrt_s": 6.0
+ },
+ {
+  "id": "inverse_beta",
+  "kind": "collision",
+  "in": [
+   "anti_nu_e",
+   "p"
+  ],
+  "out": [
+   "e+",
+   "n"
+  ],
+  "title": {
+   "tr": "Ters beta bozunması",
+   "en": "Inverse beta decay"
+  },
+  "note": {
+   "tr": "Cowan ve Reines nötrinoyu 1956'da böyle yakaladı: reaktörden gelen karşıt nötrino bir protona çarpıp pozitron ve nötron üretir.",
+   "en": "Cowan and Reines caught the neutrino this way in 1956: an antineutrino from a reactor hits a proton, producing a positron and a neutron."
+  },
+  "sqrt_s": 0.941
+ },
+ {
+  "id": "ppbar_pipi",
+  "kind": "collision",
+  "in": [
+   "p",
+   "anti_p"
+  ],
+  "out": [
+   "pi+",
+   "pi-"
+  ],
+  "title": {
+   "tr": "p p̄ → π⁺π⁻",
+   "en": "p p̄ → π⁺π⁻"
+  },
+  "note": {
+   "tr": "Proton ve karşıt protonun kütlesi pionlara dönüşür; toplam yük ve baryon sayısı sıfırdır.",
+   "en": "The mass of the proton and antiproton turns into pions; total charge and baryon number are zero."
+  },
+  "sqrt_s": 3.0
+ },
+ {
+  "id": "ep_elastic",
+  "kind": "collision",
+  "in": [
+   "e-",
+   "p"
+  ],
+  "out": [
+   "e-",
+   "p"
+  ],
+  "title": {
+   "tr": "Elastik elektron-proton saçılması",
+   "en": "Elastic electron–proton scattering"
+  },
+  "note": {
+   "tr": "Elektronlar protonu sondalamak için kullanıldı; yüksek enerjide saçılma içindeki kuarkları gösterdi (SLAC, 1968).",
+   "en": "Electrons were used to probe the proton; at high energy the scattering revealed the quarks inside (SLAC, 1968)."
+  },
+  "sqrt_s": 5.0
+ },
+ {
+  "id": "drell_yan",
+  "kind": "collision",
+  "in": [
+   "u",
+   "anti_u"
+  ],
+  "out": [
+   "mu-",
+   "mu+"
+  ],
+  "title": {
+   "tr": "Drell-Yan süreci",
+   "en": "Drell–Yan process"
+  },
+  "note": {
+   "tr": "LHC'de bir protondan gelen kuark ile diğerinden gelen karşıt kuark yok olur ve bir müon çifti çıkar. Kütle 91 GeV'de Z tepesi görünür.",
+   "en": "At the LHC a quark from one proton annihilates with an antiquark from the other and a muon pair comes out. The Z peak shows up at 91 GeV."
+  },
+  "sqrt_s": 91.2
+ },
+ {
+  "id": "z_resonance",
+  "kind": "collision",
+  "in": [
+   "e-",
+   "e+"
+  ],
+  "out": [
+   "Z"
+  ],
+  "title": {
+   "tr": "Z üretimi (LEP)",
+   "en": "Z production (LEP)"
+  },
+  "note": {
+   "tr": "LEP'te elektron ve pozitron tam 91,19 GeV'de çarpıştırıldı: Z bozonu 'rezonans' olarak milyonlarca kez üretildi.",
+   "en": "At LEP electrons and positrons were collided at exactly 91.19 GeV: the Z boson was produced as a 'resonance' millions of times."
+  },
+  "sqrt_s": 91.2
+ },
+ {
+  "id": "gg_higgs",
+  "kind": "collision",
+  "in": [
+   "g",
+   "g"
+  ],
+  "out": [
+   "H"
+  ],
+  "title": {
+   "tr": "gg → H",
+   "en": "gg → H"
+  },
+  "note": {
+   "tr": "LHC'de Higgs'in başlıca üretim yolu: iki gluon bir üst kuark döngüsü üzerinden Higgs bozonuna dönüşür.",
+   "en": "The main way the LHC makes a Higgs boson: two gluons turn into a Higgs through a top-quark loop."
+  },
+  "sqrt_s": 125.2
+ },
+ {
+  "id": "pp_higgs",
+  "kind": "collision",
+  "in": [
+   "p",
+   "p"
+  ],
+  "out": [
+   "p",
+   "p",
+   "H"
+  ],
+  "title": {
+   "tr": "p p → p p H (merkezi dışlayıcı)",
+   "en": "p p → p p H (central exclusive)"
+  },
+  "note": {
+   "tr": "Çok nadir bir Higgs üretim biçimi: protonlar dağılmadan geçer ve Higgs onların arasında doğar. Eşik ≈ 127 GeV.",
+   "en": "A very rare way to make a Higgs: the protons survive and the Higgs is born between them. Threshold ≈ 127 GeV."
+  },
+  "sqrt_s": 13000.0
+ },
+ {
+  "id": "proton_decay",
+  "kind": "forbidden",
+  "in": [
+   "p"
+  ],
+  "out": [
+   "e+",
+   "pi0"
+  ],
+  "title": {
+   "tr": "Proton bozunması",
+   "en": "Proton decay"
+  },
+  "note": {
+   "tr": "Baryon sayısını ve lepton sayısını bozar. Hiç gözlenmedi: protonun ömrü en az 10³⁴ yıl, evrenin yaşının 10²⁴ katı.",
+   "en": "Violates baryon and lepton number. Never observed: the proton lives at least 10³⁴ years, 10²⁴ times the age of the universe."
+  },
+  "violates": [
+   "B",
+   "Le"
+  ]
+ },
+ {
+  "id": "mu_e_gamma",
+  "kind": "forbidden",
+  "in": [
+   "mu-"
+  ],
+  "out": [
+   "e-",
+   "gamma"
+  ],
+  "title": {
+   "tr": "μ → e γ",
+   "en": "μ → e γ"
+  },
+  "note": {
+   "tr": "Lepton ailesi sayıları korunmaz. MEG deneyi bunu aradı; olasılık 10⁻¹³'ten de küçük çıktı.",
+   "en": "Lepton family numbers are not conserved. The MEG experiment searched for it and found it rarer than one in 10¹³."
+  },
+  "violates": [
+   "Le",
+   "Lmu"
+  ]
+ },
+ {
+  "id": "neutron_no_neutrino",
+  "kind": "forbidden",
+  "in": [
+   "n"
+  ],
+  "out": [
+   "p",
+   "e-"
+  ],
+  "title": {
+   "tr": "Nötron → proton + elektron",
+   "en": "Neutron → proton + electron"
+  },
+  "note": {
+   "tr": "Yük ve enerji tamam, ama elektron lepton sayısı 0'dan +1'e çıkıyor. Karşıt nötrino eksik: tam da Pauli'nin 1930'da öngördüğü parçacık.",
+   "en": "Charge and energy are fine, but electron lepton number jumps from 0 to +1. The antineutrino is missing: exactly the particle Pauli predicted in 1930."
+  },
+  "violates": [
+   "Le"
+  ]
+ },
+ {
+  "id": "electron_decay",
+  "kind": "forbidden",
+  "in": [
+   "e-"
+  ],
+  "out": [
+   "nu_e",
+   "gamma"
+  ],
+  "title": {
+   "tr": "Elektron bozunması",
+   "en": "Electron decay"
+  },
+  "note": {
+   "tr": "Elektrik yükü yok olmaz: −1 giren, 0 çıkan. Elektron kararlıdır çünkü yükü taşıyabilecek daha hafif bir parçacık yoktur.",
+   "en": "Electric charge can't vanish: −1 in, 0 out. The electron is stable because no lighter charged particle exists to take its charge."
+  },
+  "violates": [
+   "Q"
+  ]
+ },
+ {
+  "id": "muon_wrong_neutrino",
+  "kind": "forbidden",
+  "in": [
+   "mu-"
+  ],
+  "out": [
+   "e-",
+   "nu_e",
+   "nu_mu"
+  ],
+  "title": {
+   "tr": "Yanlış nötrino ile müon bozunması",
+   "en": "Muon decay with the wrong neutrino"
+  },
+  "note": {
+   "tr": "Doğru bozunmada ν̄ₑ vardır. ν yerine ν̄ koyarsanız elektron ailesi sayısı 0 yerine +2 olur.",
+   "en": "The real decay has ν̄ₑ. Swap in νₑ and the electron family number becomes +2 instead of 0."
+  },
+  "violates": [
+   "Le"
+  ]
+ },
+ {
+  "id": "three_protons",
+  "kind": "forbidden",
+  "in": [
+   "p",
+   "p"
+  ],
+  "out": [
+   "p",
+   "p",
+   "p"
+  ],
+  "title": {
+   "tr": "Yoktan proton üretmek",
+   "en": "Making a proton from nothing"
+  },
+  "note": {
+   "tr": "Hem yük (+2 → +3) hem baryon sayısı (+2 → +3) tutmaz. Enerji ne kadar yüksek olursa olsun bu olmaz.",
+   "en": "Both charge (+2 → +3) and baryon number (+2 → +3) fail. No amount of energy makes this happen."
+  },
+  "sqrt_s": 100.0,
+  "violates": [
+   "Q",
+   "B"
+  ]
+ },
+ {
+  "id": "higgs_to_tops",
+  "kind": "forbidden",
+  "in": [
+   "H"
+  ],
+  "out": [
+   "t",
+   "anti_t"
+  ],
+  "title": {
+   "tr": "H → t t̄",
+   "en": "H → t t̄"
+  },
+  "note": {
+   "tr": "Yük ve diğer sayılar tamam ama Higgs (125 GeV) iki üst kuarktan (345 GeV) hafif: enerji yetmez.",
+   "en": "Charge and the other numbers are fine, but the Higgs (125 GeV) is lighter than two top quarks (345 GeV): there isn't enough energy."
+  },
+  "violates": [
+   "E"
+  ]
+ }
+]

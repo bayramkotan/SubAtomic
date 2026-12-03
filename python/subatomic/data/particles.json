@@ -1,0 +1,562 @@
+[
+ {
+  "id": "u",
+  "species": "u",
+  "type": "quark",
+  "gen": 1,
+  "pos": [
+   0,
+   0
+  ],
+  "spin": "1/2",
+  "forces": [
+   "em",
+   "strong",
+   "weak"
+  ],
+  "mass_label": "≈ 2,2 MeV",
+  "year": 1968,
+  "where": {
+   "tr": "SLAC, ABD",
+   "en": "SLAC, USA"
+  },
+  "text": {
+   "tr": {
+    "desc": "Protonun ve nötronun içindeki en hafif kuark. +2/3 elektrik yükü taşır; bir proton iki, bir nötron bir tane içerir.",
+    "simple": "Maddenin neredeyse tüm kütlesini oluşturan proton ve nötronun yapı taşlarından biri. Her protonda 2, her nötronda 1 tane bulunur.",
+    "fact": "Kuarkların varlığına ilk güçlü kanıt 1968'de SLAC'ta geldi: elektronlar protondan saçılınca içinde nokta gibi parçalar olduğu görüldü."
+   },
+   "en": {
+    "desc": "The lightest quark, found inside protons and neutrons. It carries +2/3 of the electron's charge; a proton holds two, a neutron one.",
+    "simple": "One of the building blocks of protons and neutrons, which make up almost all the mass of everyday matter. Each proton has 2, each neutron has 1.",
+    "fact": "The first strong evidence for quarks came at SLAC in 1968, when electrons scattering off protons revealed point-like parts inside."
+   }
+  }
+ },
+ {
+  "id": "c",
+  "species": "c",
+  "type": "quark",
+  "gen": 2,
+  "pos": [
+   1,
+   0
+  ],
+  "spin": "1/2",
+  "forces": [
+   "em",
+   "strong",
+   "weak"
+  ],
+  "mass_label": "≈ 1,27 GeV",
+  "year": 1974,
+  "where": {
+   "tr": "SLAC ve Brookhaven",
+   "en": "SLAC and Brookhaven"
+  },
+  "text": {
+   "tr": {
+    "desc": "İkinci nesil, +2/3 yüklü kuark. Kendi karşıtıyla bağlanınca J/ψ mezonunu oluşturur.",
+    "simple": "Up kuarkın ağır akrabası. Doğada kendi kendine bulunmaz; ancak çarpıştırıcılarda kısa süre için üretilir.",
+    "fact": "1974'te iki ekip aynı hafta J/ψ mezonunu bağımsız olarak buldu; olay 'Kasım Devrimi' diye anılır. Richter ve Ting 1976 Nobel'ini aldı."
+   },
+   "en": {
+    "desc": "A second-generation quark with +2/3 charge. Bound to its own antiquark it forms the J/ψ meson.",
+    "simple": "A heavy cousin of the up quark. It never sits alone in nature; colliders make it for a brief moment.",
+    "fact": "In 1974 two teams found the J/ψ meson in the same week, independently: the 'November Revolution'. Richter and Ting won the 1976 Nobel Prize."
+   }
+  }
+ },
+ {
+  "id": "t",
+  "species": "t",
+  "type": "quark",
+  "gen": 3,
+  "pos": [
+   2,
+   0
+  ],
+  "spin": "1/2",
+  "forces": [
+   "em",
+   "strong",
+   "weak"
+  ],
+  "mass_label": "≈ 172,6 GeV",
+  "year": 1995,
+  "where": {
+   "tr": "Fermilab, ABD",
+   "en": "Fermilab, USA"
+  },
+  "text": {
+   "tr": {
+    "desc": "Bilinen en ağır temel parçacık: kütlesi bir altın atomuna yakın. Hadronlaşmaya fırsat bulamadan bozunur.",
+    "simple": "Tek başına bir altın atomu kadar ağır! O kadar kısa yaşar ki hiçbir şeye bağlanamadan dağılır.",
+    "fact": "1995'te Fermilab'ın Tevatron'unda CDF ve DØ deneyleri tarafından keşfedildi."
+   },
+   "en": {
+    "desc": "The heaviest known elementary particle, about as massive as a gold atom. It decays before it can form hadrons.",
+    "simple": "As heavy as a whole gold atom! It lives so briefly that it falls apart before it can bind to anything.",
+    "fact": "Discovered in 1995 by the CDF and DØ experiments at Fermilab's Tevatron."
+   }
+  }
+ },
+ {
+  "id": "d",
+  "species": "d",
+  "type": "quark",
+  "gen": 1,
+  "pos": [
+   0,
+   1
+  ],
+  "spin": "1/2",
+  "forces": [
+   "em",
+   "strong",
+   "weak"
+  ],
+  "mass_label": "≈ 4,7 MeV",
+  "year": 1968,
+  "where": {
+   "tr": "SLAC, ABD",
+   "en": "SLAC, USA"
+  },
+  "text": {
+   "tr": {
+    "desc": "İkinci en hafif kuark, −1/3 yüklü. Protonda 1, nötronda 2 tane bulunur.",
+    "simple": "Up kuarkın yoldaşı. Nötron bozunurken bir down kuark up kuarka dönüşür ve nötron proton olur.",
+    "fact": "Nötronun β bozunması kuark düzeyinde şudur: d → u + W⁻, ardından W⁻ → e⁻ + ν̄ₑ."
+   },
+   "en": {
+    "desc": "The second lightest quark, with −1/3 charge. A proton has 1, a neutron has 2.",
+    "simple": "Partner of the up quark. When a neutron decays, one down quark turns into an up quark and the neutron becomes a proton.",
+    "fact": "Neutron β decay at the quark level is d → u + W⁻, then W⁻ → e⁻ + ν̄ₑ."
+   }
+  }
+ },
+ {
+  "id": "s",
+  "species": "s",
+  "type": "quark",
+  "gen": 2,
+  "pos": [
+   1,
+   1
+  ],
+  "spin": "1/2",
+  "forces": [
+   "em",
+   "strong",
+   "weak"
+  ],
+  "mass_label": "≈ 93 MeV",
+  "year": 1947,
+  "where": {
+   "tr": "Manchester, İngiltere",
+   "en": "Manchester, UK"
+  },
+  "text": {
+   "tr": {
+    "desc": "İkinci nesil, −1/3 yüklü kuark. İçeren parçacıklar 'garip' sayılır: güçlü etkileşimle çabuk oluşur ama zayıf etkileşimle yavaş bozunur.",
+    "simple": "Kaon gibi 'garip' parçacıkların içinde bulunur. 'Garip' denmesinin sebebi beklenenden çok daha uzun yaşamalarıdır.",
+    "fact": "1947'de kozmik ışınlarda bulunan 'V' izli parçacıklar (kaonlar) garipti; Gell-Mann 1964'te bunları kuark modeliyle açıkladı."
+   },
+   "en": {
+    "desc": "A second-generation quark with −1/3 charge. Particles containing it are 'strange': made quickly by the strong force but decaying slowly through the weak force.",
+    "simple": "Found inside particles like kaons. They are called 'strange' because they live far longer than expected.",
+    "fact": "In 1947 cosmic-ray 'V' tracks (kaons) puzzled physicists; Gell-Mann explained them with the quark model in 1964."
+   }
+  }
+ },
+ {
+  "id": "b",
+  "species": "b",
+  "type": "quark",
+  "gen": 3,
+  "pos": [
+   2,
+   1
+  ],
+  "spin": "1/2",
+  "forces": [
+   "em",
+   "strong",
+   "weak"
+  ],
+  "mass_label": "≈ 4,18 GeV",
+  "year": 1977,
+  "where": {
+   "tr": "Fermilab, ABD",
+   "en": "Fermilab, USA"
+  },
+  "text": {
+   "tr": {
+    "desc": "Üçüncü nesil, −1/3 yüklü kuark. B mezonları madde ile karşıt madde arasındaki farkı incelemek için kullanılır.",
+    "simple": "Çarpıştırıcılarda bolca üretilen ağır bir kuark. Madde-karşıt madde dengesizliğinin ipuçlarını taşır.",
+    "fact": "1977'de Lederman'ın ekibi Fermilab'ta bottom ve karşıtından oluşan Υ mezonunu buldu."
+   },
+   "en": {
+    "desc": "A third-generation quark with −1/3 charge. B mesons are used to study the difference between matter and antimatter.",
+    "simple": "A heavy quark made in large numbers at colliders. It carries clues about why the universe has more matter than antimatter.",
+    "fact": "In 1977 Lederman's team at Fermilab found the Υ meson, a bottom quark bound to its antiquark."
+   }
+  }
+ },
+ {
+  "id": "e",
+  "species": "e-",
+  "type": "lepton",
+  "gen": 1,
+  "pos": [
+   0,
+   2
+  ],
+  "spin": "1/2",
+  "forces": [
+   "em",
+   "weak"
+  ],
+  "mass_label": "0,511 MeV",
+  "year": 1897,
+  "where": {
+   "tr": "Cambridge, İngiltere",
+   "en": "Cambridge, UK"
+  },
+  "text": {
+   "tr": {
+    "desc": "Negatif yüklü, kararlı lepton. Atom kabuklarını doldurur ve kimyanın temelidir.",
+    "simple": "Çekirdeğin etrafında dolanan, elektriği ve kimyayı mümkün kılan hafif negatif yüklü parçacık.",
+    "fact": "1897'de J.J. Thomson katot ışınlarını inceleyerek buldu; keşfedilen ilk temel parçacıktır."
+   },
+   "en": {
+    "desc": "A stable, negatively charged lepton. It fills atomic shells and underlies all of chemistry.",
+    "simple": "The light, negatively charged particle that orbits the nucleus and makes electricity and chemistry possible.",
+    "fact": "J.J. Thomson found it in 1897 by studying cathode rays; it was the first elementary particle discovered."
+   }
+  }
+ },
+ {
+  "id": "mu",
+  "species": "mu-",
+  "type": "lepton",
+  "gen": 2,
+  "pos": [
+   1,
+   2
+  ],
+  "spin": "1/2",
+  "forces": [
+   "em",
+   "weak"
+  ],
+  "mass_label": "105,7 MeV",
+  "year": 1936,
+  "where": {
+   "tr": "Caltech, ABD",
+   "en": "Caltech, USA"
+  },
+  "text": {
+   "tr": {
+    "desc": "Elektronun yaklaşık 207 kat ağır kardeşi; ortalama ömrü 2,2 mikrosaniye.",
+    "simple": "Elektronun ağır ve kısa ömürlü kopyası. Kozmik ışınlar atmosferde sürekli müon üretir; her saniye elinizden birkaçı geçer.",
+    "fact": "Yaklaşık 15 km yükseklikte doğan müonlar, zaman genişlemesi sayesinde yeryüzüne ulaşır: özel görelilik bunu her an doğrular."
+   },
+   "en": {
+    "desc": "About 207 times heavier than the electron, with a mean lifetime of 2.2 microseconds.",
+    "simple": "A heavy, short-lived copy of the electron. Cosmic rays make muons in the atmosphere all the time; a few pass through your hand every second.",
+    "fact": "Muons born about 15 km up reach the ground thanks to time dilation: special relativity confirmed in real time."
+   }
+  }
+ },
+ {
+  "id": "tau",
+  "species": "tau-",
+  "type": "lepton",
+  "gen": 3,
+  "pos": [
+   2,
+   2
+  ],
+  "spin": "1/2",
+  "forces": [
+   "em",
+   "weak"
+  ],
+  "mass_label": "1,777 GeV",
+  "year": 1975,
+  "where": {
+   "tr": "SLAC, ABD",
+   "en": "SLAC, USA"
+  },
+  "text": {
+   "tr": {
+    "desc": "Üçüncü nesil yüklü lepton; protondan yaklaşık 1,9 kat ağır, ömrü yaklaşık 0,29 pikosaniye.",
+    "simple": "Elektronun en ağır kopyası. O kadar çabuk bozunur ki yalnızca bozunma ürünlerinden tanırız.",
+    "fact": "1975'te Martin Perl SLAC'ta buldu; 1995 Nobel Fizik Ödülü'nü aldı."
+   },
+   "en": {
+    "desc": "The third-generation charged lepton: about 1.9 times heavier than a proton, with a lifetime near 0.29 picoseconds.",
+    "simple": "The heaviest copy of the electron. It decays so quickly that we only recognise it from what it leaves behind.",
+    "fact": "Martin Perl found it at SLAC in 1975 and received the 1995 Nobel Prize in Physics."
+   }
+  }
+ },
+ {
+  "id": "nu_e",
+  "species": "nu_e",
+  "type": "lepton",
+  "gen": 1,
+  "pos": [
+   0,
+   3
+  ],
+  "spin": "1/2",
+  "forces": [
+   "weak"
+  ],
+  "mass_label": "< 0,45 eV",
+  "year": 1956,
+  "where": {
+   "tr": "Savannah River, ABD",
+   "en": "Savannah River, USA"
+  },
+  "text": {
+   "tr": {
+    "desc": "Çok hafif, yüksüz ve yalnızca zayıf kuvvetle etkileşen lepton. Beta bozunmalarında ortaya çıkar.",
+    "simple": "Neredeyse bir hayalet: her saniye vücudunuzdan milyarlarcası geçer, siz hiçbirini fark etmezsiniz.",
+    "fact": "1956'da Cowan ve Reines, bir nükleer reaktörün yanında ters beta bozunmasıyla ilk kez gözlemledi (Reines 1995 Nobel)."
+   },
+   "en": {
+    "desc": "A very light, neutral lepton that feels only the weak force. It appears in beta decays.",
+    "simple": "Almost a ghost: billions pass through your body every second and you never notice one.",
+    "fact": "Cowan and Reines first detected it in 1956 next to a nuclear reactor through inverse beta decay (Reines shared the 1995 Nobel Prize)."
+   }
+  }
+ },
+ {
+  "id": "nu_mu",
+  "species": "nu_mu",
+  "type": "lepton",
+  "gen": 2,
+  "pos": [
+   1,
+   3
+  ],
+  "spin": "1/2",
+  "forces": [
+   "weak"
+  ],
+  "mass_label": "< 0,17 MeV",
+  "year": 1962,
+  "where": {
+   "tr": "Brookhaven, ABD",
+   "en": "Brookhaven, USA"
+  },
+  "text": {
+   "tr": {
+    "desc": "Müonla birlikte üretilen nötrino. Elektron nötrinosundan farklı bir tür olduğu deneyle gösterildi.",
+    "simple": "Pion bozunmalarında müonla birlikte çıkan hayalet parçacık.",
+    "fact": "1962'de Lederman, Schwartz ve Steinberger bunun elektron nötrinosundan farklı olduğunu gösterdi (1988 Nobel)."
+   },
+   "en": {
+    "desc": "The neutrino produced alongside a muon. Experiment showed it is a different species from the electron neutrino.",
+    "simple": "The ghostly partner that comes out with a muon in pion decays.",
+    "fact": "In 1962 Lederman, Schwartz and Steinberger showed it differs from the electron neutrino (1988 Nobel Prize)."
+   }
+  }
+ },
+ {
+  "id": "nu_tau",
+  "species": "nu_tau",
+  "type": "lepton",
+  "gen": 3,
+  "pos": [
+   2,
+   3
+  ],
+  "spin": "1/2",
+  "forces": [
+   "weak"
+  ],
+  "mass_label": "< 18 MeV",
+  "year": 2000,
+  "where": {
+   "tr": "Fermilab, ABD",
+   "en": "Fermilab, USA"
+  },
+  "text": {
+   "tr": {
+    "desc": "Tau ile birlikte üretilen nötrino; üç nötrino türünün sonuncusu.",
+    "simple": "Tau parçacığının hayalet ortağı. Yakalanması en zor nötrino türüydü.",
+    "fact": "2000'de Fermilab'taki DONUT deneyi doğrudan gözlemledi."
+   },
+   "en": {
+    "desc": "The neutrino made alongside a tau; the last of the three neutrino types to be seen.",
+    "simple": "The ghostly partner of the tau. It was the hardest neutrino type to catch.",
+    "fact": "The DONUT experiment at Fermilab observed it directly in 2000."
+   }
+  }
+ },
+ {
+  "id": "g",
+  "species": "g",
+  "type": "gauge",
+  "gen": null,
+  "pos": [
+   3,
+   0
+  ],
+  "spin": "1",
+  "forces": [
+   "strong"
+  ],
+  "mass_label": "0",
+  "year": 1979,
+  "where": {
+   "tr": "DESY, Almanya",
+   "en": "DESY, Germany"
+  },
+  "text": {
+   "tr": {
+    "desc": "Güçlü kuvvetin taşıyıcısı; kuarkları bir arada tutar. Kendisi de renk yükü taşıdığı için gluonlar birbirleriyle etkileşir (8 tür).",
+    "simple": "Kuarkları birbirine bağlayan 'yapıştırıcı'. O kadar güçlüdür ki bir kuarkı tek başına ayıramazsınız.",
+    "fact": "1979'da DESY'deki PETRA çarpıştırıcısında görülen üç jetli olaylar gluonun ilk doğrudan işaretiydi."
+   },
+   "en": {
+    "desc": "The carrier of the strong force, holding quarks together. Because it carries colour charge itself, gluons interact with each other (8 kinds).",
+    "simple": "The 'glue' that binds quarks. It is so strong that you can never pull a single quark free.",
+    "fact": "Three-jet events at DESY's PETRA collider in 1979 were the first direct sign of the gluon."
+   }
+  }
+ },
+ {
+  "id": "gamma",
+  "species": "gamma",
+  "type": "gauge",
+  "gen": null,
+  "pos": [
+   3,
+   1
+  ],
+  "spin": "1",
+  "forces": [
+   "em"
+  ],
+  "mass_label": "0",
+  "year": 1905,
+  "where": {
+   "tr": "Bern, İsviçre",
+   "en": "Bern, Switzerland"
+  },
+  "text": {
+   "tr": {
+    "desc": "Elektromanyetik kuvvetin taşıyıcısı: kütlesiz, yüksüz, ışığın kuantumu.",
+    "simple": "Işığın en küçük paketi. Elektrik ve manyetik çekimi ve itmeyi taşıyan 'haberci'.",
+    "fact": "Einstein 1905'te ışığın kuantumlar halinde geldiğini önerdi; Compton 1923'te fotonun momentum taşıdığını gösterdi."
+   },
+   "en": {
+    "desc": "The carrier of the electromagnetic force: massless, neutral, the quantum of light.",
+    "simple": "The smallest packet of light, and the 'messenger' that carries electric and magnetic pushes and pulls.",
+    "fact": "Einstein proposed light quanta in 1905; Compton showed in 1923 that a photon carries momentum."
+   }
+  }
+ },
+ {
+  "id": "Z",
+  "species": "Z",
+  "type": "gauge",
+  "gen": null,
+  "pos": [
+   3,
+   2
+  ],
+  "spin": "1",
+  "forces": [
+   "weak"
+  ],
+  "mass_label": "91,19 GeV",
+  "year": 1983,
+  "where": {
+   "tr": "CERN, İsviçre",
+   "en": "CERN, Switzerland"
+  },
+  "text": {
+   "tr": {
+    "desc": "Zayıf kuvvetin yüksüz taşıyıcısı. LEP çarpıştırıcısı milyonlarca Z üretti.",
+    "simple": "W'nin yüksüz kuzeni: parçacıkları dönüştürmeden onlara 'dokunur'.",
+    "fact": "LEP deneyleri Z'nin genişliğinden evrende yalnızca üç hafif nötrino ailesi olduğunu gösterdi."
+   },
+   "en": {
+    "desc": "The neutral carrier of the weak force. The LEP collider produced millions of Z bosons.",
+    "simple": "The neutral cousin of the W: it touches particles without changing what they are.",
+    "fact": "LEP measured the Z's width and showed that only three light neutrino families exist."
+   }
+  }
+ },
+ {
+  "id": "W",
+  "species": "W+",
+  "type": "gauge",
+  "gen": null,
+  "pos": [
+   3,
+   3
+  ],
+  "spin": "1",
+  "forces": [
+   "weak",
+   "em"
+  ],
+  "mass_label": "80,37 GeV",
+  "year": 1983,
+  "where": {
+   "tr": "CERN, İsviçre",
+   "en": "CERN, Switzerland"
+  },
+  "text": {
+   "tr": {
+    "desc": "Zayıf kuvvetin yüklü taşıyıcısı (W⁺ ve W⁻). Beta bozunmasından Güneş'in enerji üretimine kadar rol oynar.",
+    "simple": "Bir parçacığı başka bir parçacığa dönüştürebilen ağır haberci. Güneş'in yanması bu sayede mümkün.",
+    "fact": "1983'te CERN'de UA1 ve UA2 W ve Z'yi buldu; Rubbia ve van der Meer 1984 Nobel'ini aldı."
+   },
+   "en": {
+    "desc": "The charged carrier of the weak force (W⁺ and W⁻). It plays a role from beta decay to the Sun's energy production.",
+    "simple": "A heavy messenger that can turn one particle into another. The Sun can burn because of it.",
+    "fact": "UA1 and UA2 at CERN found the W and Z in 1983; Rubbia and van der Meer received the 1984 Nobel Prize."
+   }
+  }
+ },
+ {
+  "id": "H",
+  "species": "H",
+  "type": "scalar",
+  "gen": null,
+  "pos": [
+   4,
+   1
+  ],
+  "spin": "0",
+  "forces": [
+   "higgs"
+  ],
+  "mass_label": "125,2 GeV",
+  "year": 2012,
+  "where": {
+   "tr": "CERN, İsviçre",
+   "en": "CERN, Switzerland"
+  },
+  "text": {
+   "tr": {
+    "desc": "Higgs alanının kuantum uyarımı ve Standart Model'deki tek temel spin-0 parçacık. Alanla etkileşim parçacıklara kütle kazandırır.",
+    "simple": "Evreni dolduran görünmez bir 'bal denizinin' dalgası. Parçacıklar bu balda ne kadar zorlanırsa o kadar ağır olur.",
+    "fact": "4 Temmuz 2012'de ATLAS ve CMS keşfi duyurdu; Englert ve Higgs 2013 Nobel Fizik Ödülü'nü aldı."
+   },
+   "en": {
+    "desc": "The quantum excitation of the Higgs field and the only elementary spin-0 particle in the Standard Model. Interacting with the field gives particles mass.",
+    "simple": "A ripple in an invisible 'sea of honey' that fills the universe. The more a particle struggles through it, the heavier it is.",
+    "fact": "ATLAS and CMS announced the discovery on 4 July 2012; Englert and Higgs received the 2013 Nobel Prize in Physics."
+   }
+  }
+ }
+]
