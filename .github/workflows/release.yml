@@ -24,7 +24,7 @@ jobs:
           pip install build
           python -m build python
       - name: Build Node
-        run: npm pack --prefix node --pack-destination dist-node
+        run: mkdir -p dist-node && npm pack ./node --pack-destination dist-node
       - name: Build Rust
         run: |
           cargo package --manifest-path rust/Cargo.toml --allow-dirty

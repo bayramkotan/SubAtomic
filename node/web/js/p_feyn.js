@@ -40,7 +40,7 @@
   function draw(ts) {
     if (!canvas || !canvas.isConnected) return;
     const f = cur(); const nm = nodeMap(f);
-    const { ctx, w, h } = SA.fit(canvas, 0.5);
+    const { ctx, w, h } = SA.fit(canvas, (canvas.clientWidth || 600) < 600 ? 0.9 : 0.5);
     if (last && st.playing) { st.tau += ((ts - last) / 1000) * 0.17 * st.speed; if (st.tau > 1.25) st.tau = 0; }
     last = ts;
     const tau = Math.min(st.tau, 1);
