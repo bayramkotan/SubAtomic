@@ -1,6 +1,6 @@
 {
   "name": "subatomic-js",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "description": "SubAtomic for Node.js: an educational particle-physics toolkit with a CLI, a conservation-law checker and the full web simulator.",
   "main": "lib/index.js",
   "bin": {

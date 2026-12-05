@@ -13,6 +13,16 @@
     try { saved = JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { /* storage unavailable */ }
     if (!saved.lang) saved.lang = /^tr/i.test(navigator.language || '') ? 'tr' : 'en';
     SA.state = Object.assign({}, DEFAULTS, saved);
+    // Deep links: ?theme=paper&lang=en&page=feyn&simple=1 (used by the README gallery)
+    try {
+      const q = new URLSearchParams(location.search);
+      const pick = (k, ok) => { const v = q.get(k); if (v && ok.includes(v)) SA.state[k] = v; };
+      pick('theme', ['bubble', 'paper', 'classic', 'contrast']);
+      pick('lang', ['tr', 'en']);
+      pick('font', ['editorial', 'teknik', 'system']);
+      pick('page', ['sm', 'quark', 'feyn', 'lab', 'det']);
+      if (q.get('simple') === '1') SA.state.simple = true;
+    } catch (e) { /* ignore */ }
   }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(SA.state)); } catch (e) { /* ignore */ } }
 
