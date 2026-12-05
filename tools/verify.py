@@ -103,6 +103,8 @@ dyn = {'ch_': ['higgs_gg', 'higgs_4l', 'z_mumu', 'w_enu', 'dijet'], 'chd_': ['hi
        'law_': ['Q', 'B', 'Le', 'Lmu', 'Ltau', 'E']}
 for pre, vals in dyn.items():
     static |= {pre + v for v in vals}
+appsrc = open(J('python', 'subatomic', 'app.py'), encoding='utf-8').read()
+static |= set(re.findall(r"_t\(\"([a-z_A-Z0-9]+)\"\)", appsrc)) | set(re.findall(r"\btr\(\w+, ['\"]([a-z_A-Z0-9]+)['\"]\)", appsrc))
 static = {k for k in static if k not in dyn}  # bare prefixes
 need = sorted(k for k in static if k not in tr)
 err('i18n keys used in the UI but undefined: %s' % need) if need else ok('all %d UI keys are defined' % len(static))

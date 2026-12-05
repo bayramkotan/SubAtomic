@@ -167,4 +167,4 @@ pub const FEYNMAN: &[Feynman] = &[
     Feynman { id: "three_jet", cat: "QCD", eq: "e⁺ + e⁻ → γ* → q + q̄ + g", title_tr: "Üç jetli olay", title_en: "Three-jet event", desc_tr: "Çıkan kuarklardan biri bir gluon yayar. Dedektörde iki yerine üç jet görülür. 1979'da PETRA'da bu olaylar gluonun ilk doğrudan kanıtıydı.", desc_en: "One of the outgoing quarks radiates a gluon. The detector sees three jets instead of two. At PETRA in 1979 these events were the first direct evidence of the gluon.", ascii: &[" e⁻ ──►──╮                  ╭──►── q", "         ●~~~~ γ* ~~~~●──►──●", " e⁺ ──◄──╯             ╲     ╰~~~~~~ g", "                        ╰────◄────── q̄"] },
 ];
 
-pub const VERSION: &str = "0.0.2";
+pub const VERSION: &str = "0.0.3";

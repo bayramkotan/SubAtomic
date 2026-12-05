@@ -1,5 +1,5 @@
 name: Pages
-run-name: "v0.0.2 Pages"
+run-name: "v0.0.3 Pages"
 on:
   push:
     branches: [main]

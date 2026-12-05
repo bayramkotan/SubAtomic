@@ -1,6 +1,6 @@
 [package]
 name = "subatomic-rs"
-version = "0.0.2"
+version = "0.0.3"
 edition = "2021"
 description = "SubAtomic for Rust: an educational particle-physics toolkit with a zero-dependency CLI and conservation-law checker."
 license = "MIT"

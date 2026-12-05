@@ -12,19 +12,26 @@ import urllib.request
 
 import threading
 import webbrowser
+
+# Many Linux GPU/driver combinations show a blank QtWebEngine window; software
+# rendering is plenty for this UI.  Set SUBATOMIC_GPU=1 to keep GPU rendering.
+if sys.platform.startswith("linux") and not os.environ.get("SUBATOMIC_GPU"):
+    _flags = os.environ.get("QTWEBENGINE_CHROMIUM_FLAGS", "")
+    if "--disable-gpu" not in _flags:
+        os.environ["QTWEBENGINE_CHROMIUM_FLAGS"] = (_flags + " --disable-gpu --no-sandbox" if os.geteuid() == 0 else _flags + " --disable-gpu").strip()
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 try:  # the desktop window needs QtWebEngine (PySide6-Addons)
     from PySide6.QtCore import QSettings, QUrl, Qt
-    from PySide6.QtGui import QAction, QActionGroup, QDesktopServices, QKeySequence
-    from PySide6.QtWebEngineCore import QWebEnginePage, QWebEngineProfile, QWebEngineSettings
+    from PySide6.QtGui import QAction, QActionGroup, QColor, QDesktopServices, QKeySequence
+    from PySide6.QtWebEngineCore import QWebEnginePage
     from PySide6.QtWebEngineWidgets import QWebEngineView
     HAS_WEBENGINE = True
 except ImportError:
     HAS_WEBENGINE = False
     from PySide6.QtCore import QSettings, QUrl, Qt
-    from PySide6.QtGui import QAction, QActionGroup, QDesktopServices, QKeySequence
+    from PySide6.QtGui import QAction, QActionGroup, QColor, QDesktopServices, QKeySequence
 from PySide6.QtWidgets import (QApplication, QCheckBox, QComboBox, QDialog, QDialogButtonBox, QFormLayout, QLabel,
                                QMainWindow, QMessageBox, QSlider, QVBoxLayout)
 
@@ -42,6 +49,15 @@ FONTS = ["editorial", "teknik", "system"]
 def tr(lang: str, key: str) -> str:
     t = Data.get("i18n")
     return t.get(lang, {}).get(key) or t["en"].get(key, key)
+
+
+if HAS_WEBENGINE:
+    class ConsolePage(QWebEnginePage):
+        """Print JavaScript errors to the terminal so a blank window can be diagnosed."""
+
+        def javaScriptConsoleMessage(self, level, message, line, source):
+            if level != QWebEnginePage.JavaScriptConsoleMessageLevel.InfoMessageLevel:
+                print(f"[js] {message} ({source}:{line})", file=sys.stderr)
 
 
 class Settings(QDialog):
@@ -98,22 +114,25 @@ class Window(QMainWindow):
             lang = (locale.getdefaultlocale()[0] or "tr") if hasattr(locale, "getdefaultlocale") else "tr"
             self.prefs["lang"] = "tr" if lang.startswith("tr") else "en"
         self.resize(1440, 900)
+        self.server, self.base_url = start_server()
+        threading.Thread(target=self.server.serve_forever, daemon=True).start()
         self.view = QWebEngineView(self)
         self.setCentralWidget(self.view)
-        profile = QWebEngineProfile("SubAtomic", self.view)
-        profile.setPersistentCookiesPolicy(QWebEngineProfile.NoPersistentCookies)
-        page = QWebEnginePage(profile, self.view)
-        page.settings().setAttribute(QWebEngineSettings.LocalContentCanAccessRemoteUrls, True)
-        self.view.setPage(page)
-        self.view.loadFinished.connect(self._push)
+        self.page_ = ConsolePage(self.view)
+        self.view.setPage(self.page_)
+        self.page_.setBackgroundColor(QColor("#0b1020"))
+        self.view.loadFinished.connect(self._loaded)
         self.view.setUrl(self._url())
         self._menus()
         self.setWindowTitle(f"SubAtomic {core.VERSION}")
 
     def _url(self):
-        u = QUrl.fromLocalFile(os.path.join(WEB_DIR, "index.html"))
-        u.setQuery("embed=1")
-        return u
+        return QUrl(self.base_url + "?embed=1")
+
+    def _loaded(self, ok):
+        if not ok:
+            print("SubAtomic: the page failed to load:", self.base_url, file=sys.stderr)
+        self._push(ok)
 
     def _t(self, key):
         return tr(self.prefs["lang"], key)
@@ -216,14 +235,26 @@ class Window(QMainWindow):
 
     def closeEvent(self, e):
         self.store.setValue("geometry", self.saveGeometry())
+        self.server.shutdown()
+        self.view.setPage(QWebEnginePage(self.view))  # release our page before the profile goes away
+        self.page_.deleteLater()
         super().closeEvent(e)
+
+
+class _Quiet(SimpleHTTPRequestHandler):
+    def log_message(self, *args):
+        pass
+
+
+def start_server(port=0):
+    """Serve the bundled web UI on 127.0.0.1 and return (server, base_url)."""
+    srv = ThreadingHTTPServer(("127.0.0.1", port), partial(_Quiet, directory=WEB_DIR))
+    return srv, f"http://127.0.0.1:{srv.server_address[1]}/index.html"
 
 
 def serve_in_browser(port=0):
     """Fallback without QtWebEngine: serve the web UI locally and open the default browser."""
-    handler = partial(SimpleHTTPRequestHandler, directory=WEB_DIR)
-    srv = ThreadingHTTPServer(("127.0.0.1", port), handler)
-    url = f"http://127.0.0.1:{srv.server_address[1]}/index.html"
+    srv, url = start_server(port)
     print(f"SubAtomic {core.VERSION}: QtWebEngine not found, serving {url} (Ctrl+C to stop)")
     threading.Timer(0.4, lambda: webbrowser.open(url)).start()
     try:
