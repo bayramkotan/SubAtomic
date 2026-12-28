@@ -5,20 +5,36 @@ on:
     tags: ["v*"]
 permissions:
   contents: write
+  id-token: write   # trusted publishing (PyPI, npm, crates.io): no stored tokens
 jobs:
-  build:
+  release:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.12" }
       - uses: actions/setup-node@v4
-        with: { node-version: "20" }
+        with:
+          node-version: "24"
+          registry-url: "https://registry.npmjs.org"
       - uses: dtolnay/rust-toolchain@stable
-      - name: Verify
+
+      - name: Generated files are up to date
         run: |
           python3 tools/sync.py
-          python3 tools/verify.py
+          git diff --exit-code
+      - name: Python tests
+        run: |
+          pip install pytest
+          pip install -e python
+          pytest -q python/tests
+      - name: Node tests
+        run: npm test --prefix node
+      - name: Rust tests
+        run: cargo test --manifest-path rust/Cargo.toml
+      - name: Cross-edition verification
+        run: python3 tools/verify.py
+
       - name: Build Python
         run: |
           pip install build
@@ -32,6 +48,7 @@ jobs:
           mkdir -p dist-rust && cp rust/target/release/subatomic dist-rust/subatomic-linux-x86_64
       - name: Zip the web edition
         run: cd web && zip -qr ../SubAtomic-web-${{ github.ref_name }}.zip .
+
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
@@ -41,21 +58,23 @@ jobs:
             dist-node/*
             dist-rust/*
             SubAtomic-web-*.zip
-      - name: Publish to PyPI
-        if: env.PYPI_TOKEN != ''
-        env:
-          PYPI_TOKEN: ${{ secrets.PYPI_TOKEN }}
-        run: pip install twine && twine upload -u __token__ -p "$PYPI_TOKEN" python/dist/*
-      - name: Publish to npm
-        if: env.NPM_TOKEN != ''
-        env:
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: |
-          echo "//registry.npmjs.org/:_authToken=${NPM_TOKEN}" > ~/.npmrc
-          npm publish --prefix node --access public
+
+      # Registry publishing is switched on per registry with a repository variable
+      # (gh variable set PUBLISH_PYPI -b true), once its trusted publisher is configured.
+      - name: Publish to PyPI (trusted publishing)
+        if: vars.PUBLISH_PYPI == 'true'
+        uses: pypa/gh-action-pypi-publish@release/v1
+        with:
+          packages-dir: python/dist/
+      - name: Publish to npm (trusted publishing)
+        if: vars.PUBLISH_NPM == 'true'
+        run: npm publish ./node --access public
+      - name: Authenticate to crates.io (trusted publishing)
+        if: vars.PUBLISH_CRATES == 'true'
+        id: crates-auth
+        uses: rust-lang/crates-io-auth-action@v1
       - name: Publish to crates.io
-        if: env.CARGO_TOKEN != ''
+        if: vars.PUBLISH_CRATES == 'true'
         env:
-          CARGO_TOKEN: ${{ secrets.CARGO_TOKEN }}
-        run: cargo publish --manifest-path rust/Cargo.toml --token "$CARGO_TOKEN" --allow-dirty
+          CARGO_REGISTRY_TOKEN: ${{ steps.crates-auth.outputs.token }}
+        run: cargo publish --manifest-path rust/Cargo.toml --allow-dirty
