@@ -172,7 +172,7 @@ All editions share the same data; pick whichever suits you.
 |---|---|---|
 | 🌐 **Web** | nothing | [bayramkotan.com/SubAtomic](https://bayramkotan.com/SubAtomic/) or open `web/index.html` |
 | 🐍 **Python** (window + library + CLI) | `pip install "subatomic[gui]"` | `subatomic` |
-| 🟩 **Node.js** | `npm install -g subatomic-js` | `subatomic serve` |
+| 🟩 **Node.js** | `npm install -g @bayramkotan/subatomic-js` | `subatomic serve` |
 | 🦀 **Rust** | `cargo install subatomic-rs` | `subatomic check "…"` |
 
 > [!NOTE]
@@ -251,7 +251,7 @@ print(res["allowed"])   # True
 data/      shared JSON, the single source of truth
 web/       interface: HTML + CSS + JS, no dependencies, fonts included
 python/    PySide6 desktop app + library + CLI
-node/      subatomic-js: CLI, API, web server
+node/      @bayramkotan/subatomic-js: CLI, API, web server
 rust/      subatomic-rs: dependency-free CLI and library
 tools/     sync · verify · bump_version
 docs/      screenshots
@@ -356,7 +356,7 @@ Bağlantıyla da seçebilirsiniz: `?theme=paper&lang=tr`, `?page=feyn`, `?simple
 |---|---|---|
 | 🌐 **Web** | yok | [bayramkotan.com/SubAtomic](https://bayramkotan.com/SubAtomic/) veya `web/index.html` |
 | 🐍 **Python** (pencere + kütüphane + CLI) | `pip install "subatomic[gui]"` | `subatomic` |
-| 🟩 **Node.js** | `npm install -g subatomic-js` | `subatomic serve` |
+| 🟩 **Node.js** | `npm install -g @bayramkotan/subatomic-js` | `subatomic serve` |
 | 🦀 **Rust** | `cargo install subatomic-rs` | `subatomic check "…"` |
 
 ```console

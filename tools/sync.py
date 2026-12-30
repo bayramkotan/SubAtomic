@@ -3,7 +3,7 @@
 
   web/js/data.js            window.SUBATOMIC_DATA = {...}
   node/lib/data.json        same payload as plain JSON
-  node/web/                 copy of the web UI (served by `subatomic-js serve`)
+  node/web/                 copy of the web UI (served by `subatomic serve`)
   python/subatomic/data/    plain JSON + the web UI for the desktop window
   rust/src/data.rs          generated static tables (zero dependencies)
 
