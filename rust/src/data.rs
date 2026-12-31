@@ -538,4 +538,4 @@ pub const PROCS: &[Proc] = &[
         Phase { id: "verdict", title_tr: "Sonuç", title_en: "Verdict", text_tr: "Bozunum kuralları sağlıyor: doğa buna izin verir.", text_en: "The decay obeys the rules: nature allows it.", rows: &[], ok: 1 }] },
 ];
 
-pub const VERSION: &str = "0.0.7";
+pub const VERSION: &str = "0.0.8";
