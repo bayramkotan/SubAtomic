@@ -66,6 +66,7 @@ jobs:
         uses: pypa/gh-action-pypi-publish@release/v1
         with:
           packages-dir: python/dist/
+          skip-existing: true
       - name: Publish to npm (trusted publishing)
         if: vars.PUBLISH_NPM == 'true'
         run: npm publish ./node --access public
