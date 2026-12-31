@@ -19,6 +19,8 @@ const HELP = `SubAtomic ${sa.version}
   subatomic check "n -> p + e- + anti_nu_e"    ${lang === 'tr' ? 'koruma yasalarını sına' : 'test the conservation laws'}
   subatomic reactions                          ${lang === 'tr' ? 'örnek reaksiyonlar' : 'example reactions'}
   subatomic feynman [id]                       ${lang === 'tr' ? 'ASCII Feynman diyagramı' : 'ASCII Feynman diagram'}
+  subatomic simulate list [feynman|reaction|decay]   ${lang === 'tr' ? 'faz faz simülasyon listesi' : 'phase-by-phase simulation list'}
+  subatomic simulate <id> [--phase N] [--step]  ${lang === 'tr' ? 'faz faz simülasyon' : 'phase-by-phase simulation'}
   subatomic event <higgs_gg|higgs_4l|z_mumu|w_enu|dijet> [n]   ${lang === 'tr' ? 'dedektör olayları ve histogram' : 'detector events and histogram'}
   subatomic serve [--port 8080]                ${lang === 'tr' ? 'web arayüzünü başlat' : 'serve the web UI'}
   --lang tr|en
@@ -87,7 +89,55 @@ function cmdReactions() {
 function cmdFeynman(id) {
   const list = id ? sa.data.feynman.filter((f) => f.id === id) : sa.data.feynman;
   if (!list.length) return fail(`unknown diagram: ${id}`);
-  for (const f of list) console.log(`${T.bold(L(f.title))}  ${T.dim(f.cat + ' · ' + f.coupling)}\n${f.eq}\n\n${f.ascii.join('\n')}\n\n${L(f.desc)}\n`);
+  for (const f of list) console.log(`${T.bold(L(f.title))}  ${T.dim(f.cat + ' · ' + (lang === 'en' ? f.coupling_en : f.coupling))}\n${lang === 'en' ? f.eq_en : f.eq}\n\n${f.ascii.join('\n')}\n\n${L(f.desc)}\n`);
+}
+
+const cps = (x) => [...x].length;
+const padR = (x, w) => x + ' '.repeat(Math.max(0, w - cps(x)));
+function wrap(text, width = 76) {
+  const lines = []; let cur = '';
+  for (const w of text.split(' ')) {
+    if (cur && cps(cur) + 1 + cps(w) > width) { lines.push(cur); cur = w; } else cur = cur ? cur + ' ' + w : w;
+  }
+  if (cur) lines.push(cur);
+  return lines;
+}
+const mark = (ok) => (ok == null ? '' : ok ? T.green(' ✓') : T.red(' ✗'));
+
+async function cmdSimulate(rest) {
+  const procs = sa.data.phases.processes;
+  rest = rest.slice();
+  let wantPhase = null; let step = false;
+  let i = rest.indexOf('--phase');
+  if (i >= 0) { wantPhase = parseInt(rest[i + 1], 10) || 1; rest.splice(i, 2); }
+  i = rest.indexOf('--step');
+  if (i >= 0) { step = true; rest.splice(i, 1); }
+  if (!rest.length || rest[0] === 'list') {
+    const kind = rest[1];
+    for (const p of procs) {
+      if (kind && p.kind !== kind) continue;
+      console.log(`${T.cyan(padR(p.key, 27))} ${String(p.phases.length).padStart(2)}  ${L(p.title)}`);
+    }
+    return;
+  }
+  const found = procs.filter((p) => p.key === rest[0] || p.id === rest[0]);
+  if (!found.length) return fail(`unknown process: ${rest[0]}  (subatomic simulate list)`);
+  for (const p of found) {
+    const n = p.phases.length;
+    console.log(`${T.bold(L(p.title))}  ${T.dim(L(p.eq))}\n${T.dim(p.key + ' · ' + n + ' ' + (lang === 'tr' ? 'faz' : 'phases'))}\n`);
+    for (let k = 0; k < n; k++) {
+      const idx = k + 1; const ph = p.phases[k];
+      if (wantPhase != null && idx !== wantPhase) continue;
+      console.log(`${T.cyan(T.bold(`▸ [${idx}/${n}]`))} ${T.bold(L(ph.title))}${mark(ph.ok)}`);
+      for (const ln of wrap(L(ph.text))) console.log('      ' + ln);
+      const w = Math.max(0, ...ph.rows.map((r) => cps(L(r.k))));
+      for (const r of ph.rows) console.log(`    ${padR(L(r.k), w)}  ${L(r.v)}${mark(r.ok)}`);
+      console.log('');
+      if (step && process.stdin.isTTY && idx < n) {
+        await new Promise((res) => { const rl = require('readline').createInterface({ input: process.stdin, output: process.stdout }); rl.question(T.dim('  ⏎ ' + (lang === 'tr' ? 'sonraki faz' : 'next phase')), () => { rl.close(); res(); }); });
+      }
+    }
+  }
 }
 
 function cmdEvent(channel, n) {
@@ -129,6 +179,7 @@ switch (cmd) {
   case 'check': rest[0] ? cmdCheck(rest.join(' ')) : fail('check "<reaction>"'); break;
   case 'reactions': cmdReactions(); break;
   case 'feynman': cmdFeynman(rest[0]); break;
+  case 'simulate': cmdSimulate(rest); break;
   case 'event': cmdEvent(rest[0], parseInt(rest[1], 10)); break;
   case 'serve': cmdServe(); break;
   case '-v': case '--version': console.log(sa.version); break;

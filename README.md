@@ -110,6 +110,23 @@ Seven diagrams: e⁺e⁻→μ⁺μ⁻, Møller, Compton, β⁻ decay, Drell–Ya
 
 <br>
 
+### ⏱ Phase-by-phase simulation
+
+Every one of the **7 Feynman diagrams, 30 library reactions and 14 decays** is split into phases you can step through (or play): initial four-momenta in the centre-of-mass frame, the conservation check, the vertex couplings, the virtual particle (mass, lifetime, range), final-state kinematics, the relative probability and cross-section, and what a detector would see. All numbers come from one generator, so the web, Python, Node.js and Rust editions print identical results.
+
+<div align="center">
+<img src="docs/screenshots/en/14-simulasyon.png" alt="Phase-by-phase simulation of gg to H" width="860">
+</div>
+
+```text
+subatomic simulate list [feynman|reaction|decay]
+subatomic simulate ee_mumu            all phases of the reaction (and the diagram)
+subatomic simulate feynman:gg_higgs --phase 3
+subatomic simulate mu- --step         press Enter between phases
+```
+
+<br>
+
 ### 🔬 Reaction Lab
 
 Type a reaction. It is checked against **electric charge, baryon number, the three lepton numbers and the energy threshold**. When it fails you see which law broke, and the lab suggests what to add to balance it. Thirty ready-made reactions are one tap away.
@@ -216,6 +233,7 @@ subatomic decay <id> [--roll]                  decay channels and a rolled chain
 subatomic check "n -> p + e- + anti_nu_e"      test the conservation laws
 subatomic reactions                            example reactions
 subatomic feynman [id]                         ASCII Feynman diagram
+subatomic simulate <id> [--phase N] [--step]   phase-by-phase simulation (51 processes)
 subatomic event <higgs_gg|higgs_4l|z_mumu|w_enu|dijet> [n]
 subatomic serve [--port 8080]                  serve the web interface
 ```
@@ -272,6 +290,7 @@ CI verifies the data and runs the tests of all three languages on every push; a 
 - [ ] More interface languages
 - [ ] Native Qt interface for the desktop edition (Standard Model and Reaction Lab first)
 - [ ] Real detector events from CERN Open Data
+- [x] Phase-by-phase simulation of all diagrams, reactions and decays (CLI and GUI)
 - [x] Four themes, plain-explanation mode, bilingual interface
 - [x] Web, Python, Node.js and Rust editions with identical results
 - [x] Automatic Pages deploy and release pipeline
@@ -324,6 +343,7 @@ SubAtomic, parçacık fiziğini tıklayarak, kurarak ve oynatarak öğreten çev
 | 🧩 **Kuark Atölyesi** | Kuarkları birleştirip hadron kurun; renk hapsi, yük, baryon sayısı, tuhaflık |
 | 〰️ **Feynman** | 7 diyagram; oynat, duraklat, adım adım ilerlet, hızı ayarla |
 | 🔬 **Reaksiyon Lab** | Yazdığınız reaksiyonu yük, baryon, lepton sayıları ve enerji eşiğine karşı sınar; 14 parçacığın bozunma zincirleri |
+| ⏱ **Simülasyon** | 7 diyagram, 30 reaksiyon ve 14 bozunma faz faz: 4-momentum, korunum denetimi, köşe kuplajları, sanal parçacık, olasılık ve dedektörde görünüm; `subatomic simulate <id>` |
 | 📡 **Dedektör** | LHC benzeri olay görüntüsü ve değişmez kütle histogramı; Higgs tepesini biriktirin |
 
 <div align="center">
@@ -331,6 +351,7 @@ SubAtomic, parçacık fiziğini tıklayarak, kurarak ve oynatarak öğreten çev
 <img src="docs/screenshots/tr/03-kuark-atolyesi.png" alt="Kuark atölyesi" width="440">
 <img src="docs/screenshots/tr/04-feynman.png" alt="Feynman diyagramı" width="440">
 <img src="docs/screenshots/tr/05-reaksiyon-lab.png" alt="Reaksiyon laboratuvarı" width="440">
+<img src="docs/screenshots/tr/14-simulasyon.png" alt="Faz faz simülasyon" width="440">
 <img src="docs/screenshots/tr/07-dedektor.png" alt="Dedektör" width="440">
 
 </div>
@@ -374,6 +395,7 @@ Kütle, ömür ve dallanma oranları PDG değerlerinden yuvarlanmıştır; amaç
 - [ ] Daha fazla arayüz dili
 - [ ] Masaüstü için yerel Qt arayüzü (önce Standart Model ve Reaksiyon Lab)
 - [ ] CERN Open Data'dan gerçek dedektör olayları
+- [x] Tüm diyagram, reaksiyon ve bozunmaların faz faz simülasyonu (CLI ve GUI)
 - [x] Dört tema, sade anlatım, Türkçe/İngilizce arayüz
 - [x] Web, Python, Node.js ve Rust sürümleri, aynı sonuçlar
 

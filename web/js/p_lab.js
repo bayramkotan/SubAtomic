@@ -29,7 +29,7 @@
       const sug = core.suggestBalance(p.ins, p.outs);
       if (sug.length && !res.violated.includes('E')) body += `<div style="margin-top:8px">${SA.t('lab_suggest')} ${sug.map((s) => SA.sp(s)).join(', ')}</div>`;
     }
-    const note = known ? `<p style="margin:10px 0 0">${SA.rich(SA.L(known.note))}</p>` : '';
+    const note = known ? `<p style="margin:10px 0 0">${SA.rich(SA.L(known.note))}</p><div class="controls">${SA.sim.button('reaction:' + known.id)}</div>` : '';
     const sqIn = p.ins.length > 1 ? `<div class="field" style="margin:10px 0 0"><label>√s (GeV) · ${SA.term('threshold', SA.t('lab_sqrt'))}</label><input class="txt" id="sqrt" type="number" min="0" step="1" placeholder="${(res.energy.avail).toFixed(2)}" value="${st.sqrt_s == null ? '' : st.sqrt_s}" data-act="lab-sqrt" style="max-width:160px"></div>` : '';
     return `<div class="verdict ${res.allowed ? 'ok' : 'no'}"><b class="name">${head}</b><div class="eq" style="margin:8px 0">${exprOf(p.ins)} → ${exprOf(p.outs)}</div>
       <table class="lawtable"><tr><th>${SA.t('law')}</th><th>${SA.t('before')}</th><th>${SA.t('after')}</th><th></th></tr>${rows}${en}${sRow}</table>
@@ -63,7 +63,7 @@
       <p class="muted" style="margin:0 0 6px">${SA.term('lifetime', SA.t('lifetime'))}: <b class="mono" style="color:var(--ink)">${core.fmtTime(d.lifetime_s, SA.state.lang)}</b></p>
       <h2 style="font-size:1rem;margin-top:12px">${SA.term('branching', SA.t('branching'))}</h2>${ch}
       <h2 style="font-size:1rem;margin-top:16px">${SA.t('chain_title')}</h2><div class="tree">${treeNode(st.decay, 0, rnd)}</div>
-      <div class="controls"><button class="btn primary" data-act="lab-roll">🎲 ${SA.t('chain_roll')}</button></div></div>`;
+      <div class="controls"><button class="btn primary" data-act="lab-roll">🎲 ${SA.t('chain_roll')}</button>${SA.sim.has('decay:' + st.decay) ? SA.sim.button('decay:' + st.decay) : ''}</div></div>`;
   }
 
   function mount(el) {

@@ -112,8 +112,8 @@
     const f = cur();
     const kinds = [...new Set(f.lines.map((l) => l.kind))];
     const legend = kinds.map((k) => `<div style="margin:5px 0"><span class="k-line" style="border-color:var(${KCOL[k]});${k === 'photon' || k === 'gluon' ? 'border-top-style:dotted' : k === 'weak' ? 'border-top-style:dashed' : ''}"></span>${SA.term('line_' + k, SA.t('line_' + k))}</div>`).join('');
-    return `<div class="card"><div class="eyebrow">${f.cat} · ${SA.term('coupling', SA.t('coupling'))} <span style="text-transform:none">${core.scripts(f.coupling)}</span></div>
-      <h2>${core.scripts(SA.L(f.title))}</h2><div class="eq">${core.scripts(f.eq)}</div>
+    return `<div class="card"><div class="eyebrow">${f.cat} · ${SA.term('coupling', SA.t('coupling'))} <span style="text-transform:none">${core.scripts(SA.state.lang === 'en' ? f.coupling_en : f.coupling)}</span></div>
+      <h2>${core.scripts(SA.L(f.title))}</h2><div class="eq">${core.scripts(SA.state.lang === 'en' ? f.eq_en : f.eq)}</div>
       <p style="margin:12px 0 0">${SA.rich(SA.state.simple ? SA.L(f.simple) : SA.L(f.desc))}</p>
       <pre class="ascii">${core.esc(f.ascii.join('\n'))}</pre></div>
       <div class="card"><h2>${SA.t('fd_legend')}</h2>${legend}<p class="muted" style="font-size:.85rem;margin:8px 0 0">${SA.t('fd_click_hint')}</p></div>`;
@@ -125,18 +125,23 @@
     el.innerHTML = `<section><div class="eyebrow">${SA.t('nav_feyn')}</div><h1 class="page">${SA.t('fd_title')}</h1>
       <p class="lede">${SA.rich(SA.state.simple ? SA.t('fd_lede_simple') : SA.t('fd_lede'))}</p>
       <div class="seg" style="margin-bottom:16px">${items}</div>
-      <div class="grid2"><div><div class="card" style="padding:12px"><canvas class="sim" id="fc" style="cursor:pointer"></canvas>
+      <div class="grid2"><div class="stack"><div class="card" style="padding:12px"><canvas class="sim" id="fc" style="cursor:pointer"></canvas>
         <div class="controls"><button class="btn primary sq" data-act="fdplay" id="fplay" aria-label="${SA.t('play')}">${st.playing ? '❚❚' : '▶'}</button>
         <button class="btn sq" data-act="fdback" title="${SA.t('step_back')}">⏮</button><button class="btn sq" data-act="fdstep" title="${SA.t('step')}">⏭</button>
         <input type="range" id="fslider" min="0" max="1000" value="0" style="flex:1;min-width:140px" data-act="fdseek" data-live aria-label="${SA.t('fd_time')}">
-        <label class="muted" style="display:flex;gap:6px;align-items:center">${SA.t('speed')} <input type="range" min="0.25" max="3" step="0.25" value="${st.speed}" data-act="fdspeed" data-live style="width:90px"></label></div></div></div>
+        <label class="muted" style="display:flex;gap:6px;align-items:center">${SA.t('speed')} <input type="range" min="0.25" max="3" step="0.25" value="${st.speed}" data-act="fdspeed" data-live style="width:90px"></label></div></div>${SA.sim.panelHtml('feynman:' + cur().id)}</div>
       <div class="stack">${side()}</div></div></section>`;
+    SA.sim.setHook((p, idx) => {
+      const m = p.phases.findIndex((x) => x.id === 'amp'); const sp = stops(cur());
+      st.tau = idx < m ? sp[Math.round((idx / Math.max(1, m - 1)) * (sp.length - 1))] : sp[sp.length - 1];
+      setPlay(false);
+    });
     canvas = document.getElementById('fc'); last = 0;
     canvas.addEventListener('click', (e) => { const i = hit(e); if (i != null) SA.openTerm('line_' + cur().lines[i].kind); });
     canvas.addEventListener('mousemove', (e) => { st.hover = hit(e); canvas.style.cursor = st.hover != null ? 'pointer' : 'default'; });
     raf = requestAnimationFrame(draw);
   }
-  function unmount() { cancelAnimationFrame(raf); canvas = null; }
+  function unmount() { cancelAnimationFrame(raf); canvas = null; SA.sim.setHook(null); SA.sim.stopAuto(); }
   function setPlay(p) { st.playing = p; const b = document.getElementById('fplay'); if (b) b.textContent = p ? '❚❚' : '▶'; }
 
   Object.assign(SA.acts, {

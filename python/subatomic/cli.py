@@ -42,9 +42,71 @@ HELP = """SubAtomic {v}
   subatomic check "n -> p + e- + anti_nu_e" [--sqrt-s GeV]
   subatomic reactions
   subatomic feynman [id]
+  subatomic simulate list [feynman|reaction|decay]
+  subatomic simulate <id> [--phase N] [--step]   phase-by-phase simulation
   subatomic hadron u u d
   --lang tr|en
 """
+
+
+def _wrap(text, width=76):
+    lines, cur = [], ""
+    for w in text.split(" "):
+        if cur and len(cur) + 1 + len(w) > width:
+            lines.append(cur)
+            cur = w
+        else:
+            cur = (cur + " " + w) if cur else w
+    if cur:
+        lines.append(cur)
+    return lines
+
+
+def _mark(ok):
+    if ok is None:
+        return ""
+    return _c("32", " ✓") if ok else _c("31", " ✗")
+
+
+def _simulate(rest, lang):
+    procs = Data.get("phases")["processes"]
+    L = lambda o: o.get(lang) or o.get("en", "")  # noqa: E731
+    want_phase, step = None, False
+    rest = list(rest)
+    if "--phase" in rest:
+        i = rest.index("--phase")
+        want_phase = int(rest[i + 1]) if i + 1 < len(rest) else 1
+        del rest[i:i + 2]
+    if "--step" in rest:
+        rest.remove("--step")
+        step = True
+    if not rest or rest[0] == "list":
+        kind = rest[1] if len(rest) > 1 else None
+        for p in procs:
+            if kind and p["kind"] != kind:
+                continue
+            print(f"{_c('36', p['key'].ljust(27))} {len(p['phases']):>2}  {L(p['title'])}")
+        return 0
+    found = [p for p in procs if rest[0] in (p["key"], p["id"])]
+    if not found:
+        print(f"unknown process: {rest[0]}  (subatomic simulate list)", file=sys.stderr)
+        return 2
+    for p in found:
+        n = len(p["phases"])
+        print(f"{_c('1', L(p['title']))}  {_c('2', L(p['eq']))}\n{_c('2', p['key'] + ' · ' + str(n) + ' ' + ('faz' if lang == 'tr' else 'phases'))}\n")
+        for idx, ph in enumerate(p["phases"], 1):
+            if want_phase is not None and idx != want_phase:
+                continue
+            print(f"{_c('36;1', f'▸ [{idx}/{n}]')} {_c('1', L(ph['title']))}{_mark(ph['ok'])}")
+            for ln in _wrap(L(ph["text"])):
+                print("      " + ln)
+            w = max((len(L(r["k"])) for r in ph["rows"]), default=0)
+            for r in ph["rows"]:
+                print(f"    {L(r['k']).ljust(w)}  {L(r['v'])}{_mark(r['ok'])}")
+            print()
+            if step and sys.stdin.isatty() and idx < n:
+                input(_c("2", "  ⏎ " + ("sonraki faz" if lang == "tr" else "next phase")))
+    return 0
 
 
 def main(argv=None):
@@ -127,8 +189,10 @@ def main(argv=None):
         for f in Data.get("feynman"):
             if rest and rest[0] != f["id"]:
                 continue
-            print(f"{_c('1', L(f['title']))}  {f['cat']} · {f['coupling']}\n{f['eq']}\n\n" + "\n".join(f["ascii"]) + f"\n\n{L(f['desc'])}\n")
+            print(f"{_c('1', L(f['title']))}  {f['cat']} · {f['coupling_en'] if lang == 'en' else f['coupling']}\n{f['eq_en'] if lang == 'en' else f['eq']}\n\n" + "\n".join(f["ascii"]) + f"\n\n{L(f['desc'])}\n")
         return 0
+    if cmd == "simulate":
+        return _simulate(rest, lang)
     if cmd == "hadron":
         ids = [i for i in (core.resolve_id(x) for x in rest) if i]
         r = core.hadron_lookup(ids)

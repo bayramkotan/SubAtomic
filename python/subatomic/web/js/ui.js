@@ -20,7 +20,7 @@
       pick('theme', ['bubble', 'paper', 'classic', 'contrast']);
       pick('lang', ['tr', 'en']);
       pick('font', ['editorial', 'teknik', 'system']);
-      pick('page', ['sm', 'quark', 'feyn', 'lab', 'det']);
+      pick('page', ['sm', 'quark', 'feyn', 'lab', 'sim', 'det']);
       if (q.get('simple') === '1') SA.state.simple = true;
     } catch (e) { /* ignore */ }
   }
@@ -190,7 +190,7 @@
     if (rerender !== false) SA.render();
   };
 
-  const PAGES = ['sm', 'quark', 'feyn', 'lab', 'det'];
+  const PAGES = ['sm', 'quark', 'feyn', 'lab', 'sim', 'det'];
   let current = null;
   SA.render = function () {
     const st = SA.state;

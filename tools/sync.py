@@ -13,7 +13,7 @@ import json, os, shutil, sys
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..'))
 J = lambda *p: os.path.join(ROOT, *p)
-NAMES = ['species', 'particles', 'hadrons', 'reactions', 'decays', 'feynman', 'glossary', 'i18n']
+NAMES = ['species', 'particles', 'hadrons', 'reactions', 'decays', 'feynman', 'phases', 'glossary', 'i18n']
 
 
 def load():
@@ -77,11 +77,25 @@ def gen_rust(d):
             rs(p['id']), rs(p['species']), rs(p['type']), p.get('gen') or 0, rs(p['spin']), rs(p['mass_label']), p['year'],
             rs(t['tr']['desc']), rs(t['en']['desc']), rs(t['tr']['simple']), rs(t['en']['simple']), rs(t['tr']['fact']), rs(t['en']['fact'])))
     o += ['];', '',
-          'pub struct Feynman { pub id: &\'static str, pub cat: &\'static str, pub eq: &\'static str, pub title_tr: &\'static str, pub title_en: &\'static str, pub desc_tr: &\'static str, pub desc_en: &\'static str, pub ascii: &\'static [&\'static str] }',
+          'pub struct Feynman { pub id: &\'static str, pub cat: &\'static str, pub eq_tr: &\'static str, pub eq_en: &\'static str, pub coupling_tr: &\'static str, pub coupling_en: &\'static str, pub title_tr: &\'static str, pub title_en: &\'static str, pub desc_tr: &\'static str, pub desc_en: &\'static str, pub ascii: &\'static [&\'static str] }',
           'pub const FEYNMAN: &[Feynman] = &[']
     for f in d['feynman']:
-        o.append('    Feynman { id: %s, cat: %s, eq: %s, title_tr: %s, title_en: %s, desc_tr: %s, desc_en: %s, ascii: %s },' % (
-            rs(f['id']), rs(f['cat']), rs(f['eq']), rs(f['title']['tr']), rs(f['title']['en']), rs(f['desc']['tr']), rs(f['desc']['en']), rs_list(f['ascii'])))
+        o.append('    Feynman { id: %s, cat: %s, eq_tr: %s, eq_en: %s, coupling_tr: %s, coupling_en: %s, title_tr: %s, title_en: %s, desc_tr: %s, desc_en: %s, ascii: %s },' % (
+            rs(f['id']), rs(f['cat']), rs(f['eq']), rs(f['eq_en']), rs(f['coupling']), rs(f['coupling_en']), rs(f['title']['tr']), rs(f['title']['en']), rs(f['desc']['tr']), rs(f['desc']['en']), rs_list(f['ascii'])))
+    ok3 = lambda v: -1 if v is None else (1 if v else 0)
+    o += ['];', '',
+          'pub struct Row { pub k_tr: &\'static str, pub k_en: &\'static str, pub v_tr: &\'static str, pub v_en: &\'static str, pub ok: i8 }',
+          'pub struct Phase { pub id: &\'static str, pub title_tr: &\'static str, pub title_en: &\'static str, pub text_tr: &\'static str, pub text_en: &\'static str, pub rows: &\'static [Row], pub ok: i8 }',
+          'pub struct Proc { pub key: &\'static str, pub kind: &\'static str, pub id: &\'static str, pub title_tr: &\'static str, pub title_en: &\'static str, pub eq_tr: &\'static str, pub eq_en: &\'static str, pub phases: &\'static [Phase] }',
+          'pub const PROCS: &[Proc] = &[']
+    for pr in d['phases']['processes']:
+        phs = []
+        for ph in pr['phases']:
+            rws = ', '.join('Row { k_tr: %s, k_en: %s, v_tr: %s, v_en: %s, ok: %d }' % (rs(r['k']['tr']), rs(r['k']['en']), rs(r['v']['tr']), rs(r['v']['en']), ok3(r['ok'])) for r in ph['rows'])
+            phs.append('Phase { id: %s, title_tr: %s, title_en: %s, text_tr: %s, text_en: %s, rows: &[%s], ok: %d }' % (
+                rs(ph['id']), rs(ph['title']['tr']), rs(ph['title']['en']), rs(ph['text']['tr']), rs(ph['text']['en']), rws, ok3(ph['ok'])))
+        o.append('    Proc { key: %s, kind: %s, id: %s, title_tr: %s, title_en: %s, eq_tr: %s, eq_en: %s, phases: &[%s] },' % (
+            rs(pr['key']), rs(pr['kind']), rs(pr['id']), rs(pr['title']['tr']), rs(pr['title']['en']), rs(pr['eq']['tr']), rs(pr['eq']['en']), ',\n        '.join(phs)))
     o += ['];', '', 'pub const VERSION: &str = %s;' % rs(d['meta']['version']), '']
     return '\n'.join(o)
 

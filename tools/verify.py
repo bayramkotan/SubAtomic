@@ -24,7 +24,7 @@ def ok(m):
 
 
 D = {n: json.load(open(J('data', n + '.json'), encoding='utf-8')) for n in
-     ['species', 'particles', 'hadrons', 'reactions', 'decays', 'feynman', 'glossary', 'i18n']}
+     ['species', 'particles', 'hadrons', 'reactions', 'decays', 'feynman', 'phases', 'glossary', 'i18n']}
 SP = {s['id']: s for s in D['species']}
 
 print('data integrity')
@@ -96,7 +96,7 @@ for f in os.listdir(J('web', 'js')):
         static |= set(re.findall(r"\bt\('([a-z_A-Z0-9]+)'", src))
 dyn = {'ch_': ['higgs_gg', 'higgs_4l', 'z_mumu', 'w_enu', 'dijet'], 'chd_': ['higgs_gg', 'higgs_4l', 'z_mumu', 'w_enu', 'dijet'],
        'hint_': ['higgs_gg', 'higgs_4l', 'z_mumu', 'w_enu', 'dijet'], 'kind_': sorted({s['kind'] for s in D['species']}),
-       'type_': ['quark', 'lepton', 'gauge', 'scalar'], 'force_': ['em', 'strong', 'weak', 'higgs'], 'nav_': ['sm', 'quark', 'feyn', 'lab', 'det'],
+       'type_': ['quark', 'lepton', 'gauge', 'scalar'], 'force_': ['em', 'strong', 'weak', 'higgs'], 'nav_': ['sm', 'quark', 'feyn', 'lab', 'sim', 'det'], 'sim_kind_': ['feynman', 'reaction', 'decay'],
        'view_': ['table', 'ladder', 'timeline'], 'rx_': ['decay', 'collision', 'forbidden'], 'viol_': ['Q', 'B', 'Le', 'Lmu', 'Ltau', 'E'],
        'theme_': ['bubble', 'paper', 'classic', 'contrast'], 'font_': ['editorial', 'teknik', 'system'], 'line_': ['fermion', 'photon', 'gluon', 'weak', 'higgs'],
        'lab_tab_': ['check', 'decay'], 'qw_confined_': ['single', 'diquark', 'colour'], 'qw_unlisted_': ['meson', 'baryon', 'exotic'],
@@ -139,6 +139,38 @@ try:
     err('rust differs on %s' % diff) if diff else ok('rust agrees on %d reactions' % len(want))
 except Exception as e:  # noqa: BLE001
     err('rust check failed: %s' % e)
+
+print('phase simulation')
+PH = json.load(open(J('data', 'phases.json'), encoding='utf-8'))['processes']
+keys = {p['key'] for p in PH}
+need = {'feynman:' + f['id'] for f in D['feynman']} | {'reaction:' + r['id'] for r in D['reactions']} | {'decay:' + k for k in D['decays']}
+err('phases missing for: %s' % sorted(need - keys)) if need - keys else ok('%d processes (7 diagrams + %d reactions + %d decays) have phases' % (len(keys), len(D['reactions']), len(D['decays'])))
+for p in PH:
+    for ph in p['phases']:
+        for lg in ('tr', 'en'):
+            if not ph['title'][lg] or not ph['text'][lg]: err('empty phase text ' + p['key'])
+            for r in ph['rows']:
+                if not r['k'][lg] or not r['v'][lg]: err('empty row in ' + p['key'])
+        if re.search(r'\d,\d', json.dumps([r['v']['en'] for r in ph['rows']], ensure_ascii=False)): err('decimal comma in English row of ' + p['key'])
+ok('phase texts and rows are filled in both languages, English uses decimal points')
+import tempfile, runpy
+out_before = open(J('data', 'phases.json'), encoding='utf-8').read()
+gen = runpy.run_path(J('tools', 'gen_phases.py'))
+fresh = json.dumps(gen['build'](), ensure_ascii=False, indent=1) + '\n'
+err('data/phases.json is stale: run tools/gen_phases.py') if fresh != out_before else ok('data/phases.json is up to date with the generator')
+try:
+    env = dict(os.environ, NO_COLOR='1')
+    exe = os.path.join(rs_dir, 'target', 'release', 'subatomic')
+    bad = []
+    for lg in ('tr', 'en'):
+        for k in sorted(keys):
+            a = subprocess.run([sys.executable, '-m', 'subatomic', 'simulate', k, '--lang', lg], capture_output=True, text=True, env=env, cwd=J('python')).stdout
+            b = subprocess.run(['node', J('node', 'bin', 'subatomic.js'), 'simulate', k, '--lang', lg], capture_output=True, text=True, env=env).stdout
+            c = subprocess.run([exe, 'simulate', k, '--lang', lg], capture_output=True, text=True, env=env).stdout
+            if not a or a != b or a != c: bad.append(k + ':' + lg)
+    err('simulate output differs on %s' % bad[:6]) if bad else ok('python, node and rust print identical simulations for all %d processes (tr+en)' % len(keys))
+except Exception as e:  # noqa: BLE001
+    err('simulate parity failed: %s' % e)
 
 ok('python is the reference implementation')
 print()

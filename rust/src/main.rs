@@ -4,7 +4,7 @@ use subatomic::*;
 const B: &str = "\x1b[1m"; const D: &str = "\x1b[2m"; const R: &str = "\x1b[31m"; const G: &str = "\x1b[32m";
 const Y: &str = "\x1b[33m"; const C: &str = "\x1b[36m"; const Z: &str = "\x1b[0m";
 
-fn tty() -> bool { std::env::var_os("NO_COLOR").is_none() }
+fn tty() -> bool { std::env::var_os("NO_COLOR").is_none() && std::io::IsTerminal::is_terminal(&std::io::stdout()) }
 fn c(code: &'static str) -> &'static str { if tty() { code } else { "" } }
 fn sym(id: &str) -> &'static str { species(id).map(|s| s.sym).unwrap_or("?") }
 fn side(ids: &[&str]) -> String { ids.iter().map(|i| sym(i)).collect::<Vec<_>>().join(" + ") }
@@ -18,9 +18,63 @@ fn help(lang: Lang) {
     println!("  subatomic check \"n -> p + e- + anti_nu_e\" [--sqrt-s GeV]   {}", if tr { "koruma yasalarını sına" } else { "test the conservation laws" });
     println!("  subatomic reactions                    {}", if tr { "örnek reaksiyonlar" } else { "example reactions" });
     println!("  subatomic feynman [id]                 {}", if tr { "ASCII Feynman diyagramı" } else { "ASCII Feynman diagram" });
+    println!("  subatomic simulate list [feynman|reaction|decay]   {}", if tr { "faz faz simülasyon listesi" } else { "phase-by-phase simulation list" });
+    println!("  subatomic simulate <id> [--phase N] [--step]  {}", if tr { "faz faz simülasyon" } else { "phase-by-phase simulation" });
     println!("  subatomic hadron u u d                 {}", if tr { "kuarklardan hadron" } else { "hadron from quarks" });
     println!("  subatomic event <higgs_gg|z_mumu|w_enu> [n]   {}", if tr { "oyuncak dedektör histogramı" } else { "toy detector histogram" });
     println!("  --lang tr|en");
+}
+
+fn cps(x: &str) -> usize { x.chars().count() }
+fn pad_r(x: &str, w: usize) -> String { format!("{}{}", x, " ".repeat(w.saturating_sub(cps(x)))) }
+fn wrap(text: &str, width: usize) -> Vec<String> {
+    let mut lines = Vec::new();
+    let mut cur = String::new();
+    for w in text.split(' ') {
+        if !cur.is_empty() && cps(&cur) + 1 + cps(w) > width { lines.push(std::mem::take(&mut cur)); cur = w.to_string(); }
+        else if cur.is_empty() { cur = w.to_string(); } else { cur = format!("{} {}", cur, w); }
+    }
+    if !cur.is_empty() { lines.push(cur); }
+    lines
+}
+fn mark(ok: i8) -> String { match ok { 1 => format!(" {}✓{}", c(G), c(Z)), 0 => format!(" {}✗{}", c(R), c(Z)), _ => String::new() } }
+
+fn simulate(rest: &[&str], tr: bool) {
+    let mut rest: Vec<&str> = rest.to_vec();
+    let mut want: Option<usize> = None;
+    let mut step = false;
+    if let Some(i) = rest.iter().position(|a| *a == "--phase") {
+        want = Some(rest.get(i + 1).and_then(|v| v.parse().ok()).unwrap_or(1));
+        rest.drain(i..(i + 2).min(rest.len()));
+    }
+    if let Some(i) = rest.iter().position(|a| *a == "--step") { step = true; rest.remove(i); }
+    if rest.is_empty() || rest[0] == "list" {
+        let kind = rest.get(1).copied();
+        for p in PROCS.iter().filter(|p| kind.map_or(true, |k| p.kind == k)) {
+            println!("{}{}{} {:>2}  {}", c(C), pad_r(p.key, 27), c(Z), p.phases.len(), if tr { p.title_tr } else { p.title_en });
+        }
+        return;
+    }
+    let found: Vec<&Proc> = PROCS.iter().filter(|p| p.key == rest[0] || p.id == rest[0]).collect();
+    if found.is_empty() { eprintln!("unknown process: {}  (subatomic simulate list)", rest[0]); std::process::exit(2); }
+    for p in found {
+        let n = p.phases.len();
+        println!("{}{}{}  {}{}{}\n{}{} · {} {}{}\n", c(B), if tr { p.title_tr } else { p.title_en }, c(Z), c(D), if tr { p.eq_tr } else { p.eq_en }, c(Z), c(D), p.key, n, if tr { "faz" } else { "phases" }, c(Z));
+        for (k, ph) in p.phases.iter().enumerate() {
+            let idx = k + 1;
+            if let Some(w) = want { if w != idx { continue; } }
+            println!("{}{}▸ [{}/{}]{}{} {}{}{}{}", c(C), c(B), idx, n, c(Z), "", c(B), if tr { ph.title_tr } else { ph.title_en }, c(Z), mark(ph.ok));
+            for ln in wrap(if tr { ph.text_tr } else { ph.text_en }, 76) { println!("      {}", ln); }
+            let w = ph.rows.iter().map(|r| cps(if tr { r.k_tr } else { r.k_en })).max().unwrap_or(0);
+            for r in ph.rows { println!("    {}  {}{}", pad_r(if tr { r.k_tr } else { r.k_en }, w), if tr { r.v_tr } else { r.v_en }, mark(r.ok)); }
+            println!();
+            if step && idx < n && std::io::IsTerminal::is_terminal(&std::io::stdin()) {
+                eprint!("{}  ⏎ {}{}", c(D), if tr { "sonraki faz" } else { "next phase" }, c(Z));
+                let mut buf = String::new();
+                let _ = std::io::stdin().read_line(&mut buf);
+            }
+        }
+    }
 }
 
 fn law_name(id: &str, lang: Lang) -> &'static str {
@@ -89,9 +143,10 @@ fn main() {
         "feynman" => {
             let want = rest.first().copied();
             for f in FEYNMAN.iter().filter(|f| want.map_or(true, |w| w == f.id)) {
-                println!("{}{}{}  {}{}{}\n{}\n\n{}\n\n{}\n", c(B), if tr { f.title_tr } else { f.title_en }, c(Z), c(D), f.cat, c(Z), f.eq, f.ascii.join("\n"), if tr { f.desc_tr } else { f.desc_en });
+                println!("{}{}{}  {}{} · {}{}\n{}\n\n{}\n\n{}\n", c(B), if tr { f.title_tr } else { f.title_en }, c(Z), c(D), f.cat, if tr { f.coupling_tr } else { f.coupling_en }, c(Z), if tr { f.eq_tr } else { f.eq_en }, f.ascii.join("\n"), if tr { f.desc_tr } else { f.desc_en });
             }
         }
+        "simulate" => simulate(&rest, tr),
         "hadron" => {
             let ids: Vec<&str> = rest.iter().filter_map(|t| resolve(t)).collect();
             match hadron(&ids) {

@@ -200,7 +200,16 @@
   "menu_quit": "Çık",
   "menu_zoom_in": "Yakınlaştır",
   "menu_zoom_out": "Uzaklaştır",
-  "menu_fullscreen": "Tam ekran"
+  "menu_fullscreen": "Tam ekran",
+  "nav_sim": "Simülasyon",
+  "sim_title": "Faz faz simülasyon",
+  "sim_lede": "Her Feynman diyagramı, kütüphane reaksiyonu ve bozunma, fazlara ayrılır: başlangıç 4-momentumu, korunum denetimi, köşe kuplajları, sanal parçacık, son durum kinematiği, olasılık ve dedektörde görünüm.",
+  "sim_lede_simple": "Bir olayı adım adım izleyin: ne girer, hangi kural sınanır, ara durum ne olur, ne çıkar ve dedektörde nasıl görünür.",
+  "sim_kind_feynman": "Feynman diyagramları",
+  "sim_kind_reaction": "Reaksiyonlar",
+  "sim_kind_decay": "Bozunmalar",
+  "sim_phase": "Faz",
+  "sim_open": "Faz faz simülasyon"
  },
  "en": {
   "_name": "English",
@@ -403,6 +412,15 @@
   "menu_quit": "Quit",
   "menu_zoom_in": "Zoom in",
   "menu_zoom_out": "Zoom out",
-  "menu_fullscreen": "Full screen"
+  "menu_fullscreen": "Full screen",
+  "nav_sim": "Simulation",
+  "sim_title": "Phase-by-phase simulation",
+  "sim_lede": "Every Feynman diagram, library reaction and decay is split into phases: initial four-momenta, conservation check, vertex couplings, virtual particle, final-state kinematics, probability and what the detector sees.",
+  "sim_lede_simple": "Follow an event step by step: what goes in, which rule is checked, what the in-between state is, what comes out and how a detector sees it.",
+  "sim_kind_feynman": "Feynman diagrams",
+  "sim_kind_reaction": "Reactions",
+  "sim_kind_decay": "Decays",
+  "sim_phase": "Phase",
+  "sim_open": "Phase-by-phase simulation"
  }
 }

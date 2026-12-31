@@ -40,7 +40,7 @@ from .core import Data
 
 REPO = "bayramkotan/SubAtomic"
 WEB_DIR = os.path.join(os.path.dirname(__file__), "web")
-PAGES = [("sm", "nav_sm"), ("quark", "nav_quark"), ("feyn", "nav_feyn"), ("lab", "nav_lab"), ("det", "nav_det")]
+PAGES = [("sm", "nav_sm"), ("quark", "nav_quark"), ("feyn", "nav_feyn"), ("lab", "nav_lab"), ("sim", "nav_sim"), ("det", "nav_det")]
 DEFAULTS = {"lang": "tr", "theme": "bubble", "font": "editorial", "fs": 1.0, "simple": False, "page": "sm"}
 THEMES = ["bubble", "paper", "classic", "contrast"]
 FONTS = ["editorial", "teknik", "system"]
